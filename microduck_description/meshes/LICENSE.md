@@ -1,6 +1,6 @@
 # Mesh license
 
-The `.stl` files in this directory and in `test/` are **Copyright Pollen Robotics** and are
+The `.stl` files in this directory are **Copyright Pollen Robotics** and are
 licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). The Apache 2.0 license
 of this repository does **not** cover them.

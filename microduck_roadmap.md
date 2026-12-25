@@ -46,7 +46,7 @@ Testable without hardware.
 ## Cleanup
 
 - [x] Put the packages under version control.
-- [ ] Remove `microduck_description/meshes/test/` (3.6 MB) after a check that upstream does not need it. No URDF, launch, or test file refers to it.
+- [x] Remove the unused `microduck_description/meshes/test/` (3.6 MB). No URDF, launch, or test file referred to it.
 - [x] Make the `../../microduck` links in the README and command inventory work outside the lab checkout.
 
 ## Physical validation
