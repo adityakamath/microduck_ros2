@@ -16,6 +16,7 @@ from .conversions import joint_intent, pose_intent
 
 
 class Commands:
+
     def __init__(self, bridge):
         self.bridge = bridge
         self.service_group = ReentrantCallbackGroup()

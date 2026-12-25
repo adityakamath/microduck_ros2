@@ -6,6 +6,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
 class WebRTC:
+
     def __init__(self, url, peer_id):
         try:
             import gi

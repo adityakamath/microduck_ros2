@@ -63,6 +63,7 @@ def stamp_ns(header):
 
 
 class PlacesClient(Node):
+
     def __init__(self):
         super().__init__('microduck_places')
         self.pose = None

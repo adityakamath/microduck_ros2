@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 @dataclass
 class HeldButton:
+
     since: float | None = None
     fired: int = 0
 

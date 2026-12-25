@@ -25,6 +25,7 @@ HOLDS = {'start': (1.5,), 'select': (2.0, 4.0), 'home': (1.0,)}
 
 
 class SteamDeck(Node):
+
     def __init__(self):
         super().__init__('microduck_steam_deck')
         self.axis = {

@@ -116,6 +116,7 @@ def imu_message(header, sample):
 
 
 class Bridge(Node):
+
     def __init__(self):
         super().__init__('microduck_bridge')
         self.declare_parameter('signaller', 'ws://127.0.0.1:8443')

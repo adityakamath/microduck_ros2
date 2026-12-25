@@ -17,6 +17,7 @@ from .motion import planar_velocity
 
 
 class MotionGate(Node):
+
     def __init__(self):
         super().__init__('microduck_motion_gate')
         self.source = self.declare_parameter('source', 'teleop').value

@@ -17,6 +17,7 @@ from tf2_ros import Buffer, TransformListener
 
 
 class Readiness(Node):
+
     def __init__(self):
         super().__init__('microduck_readiness')
         self.seen = {}
