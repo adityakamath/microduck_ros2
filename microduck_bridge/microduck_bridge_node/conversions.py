@@ -52,7 +52,6 @@ def map_from_odom(map_pose, odom_pose):
 
 
 class OdomHistory:
-
     """Match mapd's source tick, or interpolate between nearby odometry ticks."""
 
     def __init__(self):
@@ -107,7 +106,6 @@ def occupancy(cells, width, height):
 
 
 class RobotClock:
-
     """Translate the robot's monotonic clock using the fastest recent arrivals."""
 
     WINDOW_NS = 30_000_000_000
