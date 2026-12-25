@@ -1,0 +1,85 @@
+# The external joy game_controller_node publishes /joy. Only the Steam Deck adapter reads it.
+# These indices are SDL GameController's standardized ROS layout.
+/**/microduck_steam_deck:
+  ros__parameters:
+    axis:
+      lx: 0
+      ly: 1
+      rx: 2
+      ry: 3
+      lt: 4
+      rt: 5
+      dpad_x: -1  # Use 6/7 for a joy_node layout with a hat on axes.
+      dpad_y: -1
+    button:
+      a: 0
+      b: 1
+      x: 2
+      y: 3
+      select: 4
+      home: 5
+      start: 6
+      arm: 7      # L3
+      drive: 8    # R3 held
+      lb: 9
+      rb: 10
+      up: 11
+      down: 12
+      left: 13
+      right: 14
+    trigger:
+      released: 0.0
+      pressed: -1.0
+
+# Indices below refer to teleop/mapped_joy, after the adapter applies the selected D-pad mode.
+/**/joy_teleop:
+  ros__parameters:
+    drive:
+      type: topic
+      interface_type: geometry_msgs/msg/TwistStamped
+      topic_name: cmd_vel/teleop
+      deadman_buttons: [0]
+      axis_mappings:
+        twist-linear-x: {axis: 0, scale: 0.2, offset: 0.0}
+        twist-linear-y: {axis: 1, scale: 0.15, offset: 0.0}
+        twist-angular-z: {axis: 2, scale: 0.8, offset: 0.0}
+        header-frame_id: {value: trunk_base}
+    release:
+      type: topic
+      interface_type: geometry_msgs/msg/TwistStamped
+      topic_name: cmd_vel/teleop
+      deadman_buttons: [8]
+      message_value:
+        header-frame_id: {value: trunk_base}
+    sit_stand:
+      type: service
+      interface_type: std_srvs/srv/Trigger
+      service_name: robot/skills/sit_toggle
+      buttons: [1]  # A
+    ground_pick:
+      type: service
+      interface_type: std_srvs/srv/Trigger
+      service_name: robot/skills/ground_pick
+      buttons: [2]  # B
+    # X is unbound. Add a Trigger for mapped button 3 and the desired skill service.
+    excited:
+      type: service
+      interface_type: std_srvs/srv/Trigger
+      service_name: robot/skills/excited
+      buttons: [4]  # Y
+    'yes':
+      type: service
+      interface_type: std_srvs/srv/Trigger
+      service_name: robot/skills/yes
+      buttons: [5]  # LB
+    'no':
+      type: service
+      interface_type: std_srvs/srv/Trigger
+      service_name: robot/skills/no
+      buttons: [6]  # RB
+    arm_ros:
+      type: service
+      interface_type: std_srvs/srv/SetBool
+      service_name: control/arm
+      service_request: {data: true}
+      buttons: [7]  # L3

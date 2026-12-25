@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>microduck_control</name>
+  <version>0.1.0</version>
+  <description>ROS velocity command selection, validation and arming for Microduck.</description>
+  <maintainer email="adityakamath@live.com">Aditya Kamath</maintainer>
+  <license>Apache-2.0</license>
+  <url type="website">https://kamathrobotics.com</url>
+  <url type="repository">https://github.com/adityakamath/microduck_ros2</url>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

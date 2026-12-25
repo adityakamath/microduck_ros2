@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.6.1
+      - run: ruff check .
+
+  test:
+    name: build and test (ROS 2 Lyrical)
+    runs-on: ubuntu-latest
+    container: ros:lyrical
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/microduck_ros2
+
+      - name: Install dependencies
+        # The bridge imports the GStreamer typelibs at module level, so its tests need them.
+        run: |
+          echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gir1.2-gst-plugins-bad-1.0 \
+            ros-lyrical-ament-flake8 ros-lyrical-ament-pep257 ros-lyrical-ament-lint-cmake
+          rosdep update --rosdistro lyrical
+          rosdep install --from-paths src --ignore-src -r -y --rosdistro lyrical
+
+      - name: Build
+        run: |
+          . /opt/ros/lyrical/setup.sh
+          colcon build --event-handlers console_cohesion+
+
+      - name: ROS style
+        run: |
+          . /opt/ros/lyrical/setup.sh
+          cd src/microduck_ros2
+          ament_flake8 microduck_*/ scripts
+          ament_pep257 microduck_*/ scripts
+          ament_lint_cmake microduck_*/CMakeLists.txt
+
+      - name: Test
+        run: |
+          . /opt/ros/lyrical/setup.sh
+          . install/setup.sh
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose

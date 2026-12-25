@@ -1,0 +1,5 @@
+#!@Python3_EXECUTABLE@
+from microduck_control_node.steam_deck import main
+
+if __name__ == "__main__":
+    main()

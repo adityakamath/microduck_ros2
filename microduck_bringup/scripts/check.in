@@ -1,0 +1,5 @@
+#!@Python3_EXECUTABLE@
+from microduck_bringup_node.check import main
+
+if __name__ == "__main__":
+    main()

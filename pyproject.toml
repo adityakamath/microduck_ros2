@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+# ament_flake8 owns import order in CI; ruff covers the rest without a ROS environment.
+select = ["E", "F", "W", "Q"]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.format]
+quote-style = "single"
