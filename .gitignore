@@ -7,3 +7,4 @@ install/
 log/
 smoke-logs/
 .DS_Store
+.pixi/

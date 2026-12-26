@@ -1,0 +1,86 @@
+# Self-contained macOS environment for CI and local development. Linux CI uses apt in ros:lyrical.
+[workspace]
+name = "microduck_ros2"
+channels = ["robostack-lyrical", "conda-forge"]
+platforms = ["osx-arm64"]
+
+[system-requirements]
+macos = "14.0"  # robostack-lyrical builds need it
+
+[activation.env]
+RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
+
+[tasks]
+build = "colcon build --base-paths . --symlink-install --event-handlers console_cohesion+"
+lint = "ament_flake8 microduck_*/ scripts && ament_pep257 microduck_*/ scripts && ament_lint_cmake microduck_*/CMakeLists.txt"
+test = "bash -c '. install/setup.bash && colcon test --base-paths . --event-handlers console_cohesion+ && colcon test-result --verbose'"
+smoke = "bash -c '. install/setup.bash && python scripts/offline_smoke.py all'"
+
+[dependencies]
+cmake = "*"
+compilers = "*"
+ninja = "*"
+pkg-config = "*"
+colcon-common-extensions = "*"
+setuptools = "<80"  # colcon build --symlink-install
+pytest = "*"
+pyyaml = "*"
+pygobject = "*"
+ros-lyrical-ros-core = "*"
+ros-lyrical-ros2cli = "*"
+ros-lyrical-ros2launch = "*"
+ros-lyrical-ros2run = "*"
+ros-lyrical-ament-cmake = "*"
+ros-lyrical-ament-cmake-python = "*"
+ros-lyrical-ament-cmake-pytest = "*"
+ros-lyrical-ament-index-python = "*"
+ros-lyrical-ament-flake8 = "*"
+ros-lyrical-ament-pep257 = "*"
+ros-lyrical-ament-lint-cmake = "*"
+ros-lyrical-rosidl-default-generators = "*"
+ros-lyrical-rosidl-default-runtime = "*"
+ros-lyrical-rclpy = "*"
+ros-lyrical-launch = "*"
+ros-lyrical-launch-ros = "*"
+ros-lyrical-xacro = "*"
+ros-lyrical-robot-state-publisher = "*"
+ros-lyrical-tf2-ros = "*"
+ros-lyrical-std-msgs = "*"
+ros-lyrical-std-srvs = "*"
+ros-lyrical-sensor-msgs = "*"
+ros-lyrical-geometry-msgs = "*"
+ros-lyrical-nav-msgs = "*"
+ros-lyrical-nav2-msgs = "*"
+ros-lyrical-action-msgs = "*"
+ros-lyrical-diagnostic-msgs = "*"
+ros-lyrical-trajectory-msgs = "*"
+ros-lyrical-joy = "*"
+ros-lyrical-joy-teleop = "*"
+ros-lyrical-teleop-twist-keyboard = "*"
+ros-lyrical-rviz2 = "*"
+ros-lyrical-rviz-default-plugins = "*"
+ros-lyrical-nav2-rviz-plugins = "*"
+ros-lyrical-ros2bag = "*"
+ros-lyrical-nav2-bt-navigator = "*"
+ros-lyrical-nav2-collision-monitor = "*"
+ros-lyrical-nav2-controller = "*"
+ros-lyrical-nav2-costmap-2d = "*"
+ros-lyrical-nav2-lifecycle-manager = "*"
+ros-lyrical-nav2-navfn-planner = "*"
+ros-lyrical-nav2-planner = "*"
+ros-lyrical-nav2-regulated-pure-pursuit-controller = "*"
+ros-lyrical-nav2-waypoint-follower = "*"
+ros-lyrical-nav2-behaviors = "*"
+ros-lyrical-rmw-cyclonedds-cpp = "*"
+
+# conda-forge has no rswebrtc or libnice: the official GStreamer wheels provide them.
+[pypi-dependencies]
+gstreamer-libs = "==1.28.10"
+gstreamer-plugins-libs = "==1.28.10"
+gstreamer-plugins = "==1.28.10"
+gstreamer-plugins-gpl-restricted = "==1.28.10"  # x264enc, for the smoke checks
+gstreamer-python = "==1.28.10"  # the other wheels fail at start without it
+gstreamer-cli = "==1.28.10"
+
+[pypi-options.dependency-overrides]
+setuptools = "<80"  # the wheels ask for >= 80

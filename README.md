@@ -106,7 +106,18 @@ ros2 run microduck_bringup check --profile observe
 
 ### Tests
 
-CI runs `ruff`, the `ament` linters, the build and the unit tests on ROS 2 Lyrical. To run the tests locally, from the workspace root:
+CI runs `ruff`, then the `ament` linters, the build and the unit tests on ROS 2 Lyrical, on Linux (apt) and on macOS ([pixi](pixi.toml)). The macOS job also runs the smoke checks.
+
+On macOS, the repository is also a standalone pixi workspace. No ROS installation is necessary.
+
+```sh
+pixi run build
+pixi run lint
+pixi run test
+pixi run smoke
+```
+
+To run the tests locally, from the workspace root:
 
 ```sh
 colcon test --packages-up-to microduck_bringup
@@ -115,7 +126,7 @@ colcon test-result --verbose
 
 ### Smoke checks without a robot
 
-These need GStreamer with `webrtcsink`, so CI does not run them.
+These need GStreamer with `webrtcsink`, so only the macOS CI job runs them.
 
 From the repository directory, source the built workspace and run the local WebRTC fixture. It sends a test camera stream and synthetic joint, IMU, odometry, localization, and ToF data through the running bridge. The checks run in sequence and exercise the real ROS nodes in each launch profile.
 
