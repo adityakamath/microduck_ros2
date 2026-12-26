@@ -39,7 +39,11 @@ jobs:
           apt-get install -y --no-install-recommends \
             gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gir1.2-gst-plugins-bad-1.0 \
             ros-lyrical-ament-flake8 ros-lyrical-ament-pep257 ros-lyrical-ament-lint-cmake
-          rosdep update --rosdistro lyrical
+          # raw.githubusercontent.com sometimes answers 503
+          for attempt in 1 2 3; do
+            rosdep update --rosdistro lyrical && break
+            sleep $((attempt * 30))
+          done
           rosdep install --from-paths src --ignore-src -r -y --rosdistro lyrical
 
       - name: Build
