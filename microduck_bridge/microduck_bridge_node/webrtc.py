@@ -1,23 +1,55 @@
 """Receive Microduck's media and JSON-RPC on the same GStreamer peer."""
 
+import ctypes
+import os
+from pathlib import Path
 from queue import Full, Queue
+import sys
 import time
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+
+def _preload_wheel_libraries():
+    """
+    Load the libraries of the GStreamer wheels, when they are installed.
+
+    gi opens libraries by file name, and macOS does not search the wheels for them. An
+    environment variable cannot say where to look: macOS removes DYLD_* on the way.
+    """
+    try:
+        import gstreamer_libs
+    except ImportError:
+        return
+    # The wheels' Python plugin fails to start its own interpreter, and nothing here uses it.
+    for key in ('GST_PLUGIN_PATH_1_0', 'GST_PLUGIN_SYSTEM_PATH_1_0'):
+        folders = os.environ.get(key, '').split(os.pathsep)
+        os.environ[key] = os.pathsep.join(f for f in folders if 'gstreamer_python' not in f)
+    folder = Path(gstreamer_libs.__file__).parent / 'lib'
+    for name in ('gstreamer', 'gstbase', 'gstapp', 'gstvideo', 'gstsdp', 'gstwebrtc'):
+        ctypes.CDLL(str(folder / f'lib{name}-1.0.0.dylib'), mode=ctypes.RTLD_GLOBAL)
+
+
+def load_gstreamer():
+    """Return the Gst, GstVideo and GstWebRTC modules."""
+    try:
+        import gi
+
+        if sys.platform == 'darwin':
+            _preload_wheel_libraries()
+        for library in ('Gst', 'GstApp', 'GstVideo', 'GstWebRTC'):
+            gi.require_version(library, '1.0')
+        from gi.repository import Gst, GstVideo, GstWebRTC
+    except (ImportError, ValueError, OSError) as error:
+        raise RuntimeError(
+            'install PyGObject and the GStreamer Gst/App/Video/WebRTC typelibs'
+        ) from error
+    return Gst, GstVideo, GstWebRTC
 
 
 class WebRTC:
 
     def __init__(self, url, peer_id):
-        try:
-            import gi
-
-            for library in ('Gst', 'GstApp', 'GstVideo', 'GstWebRTC'):
-                gi.require_version(library, '1.0')
-            from gi.repository import Gst, GstVideo, GstWebRTC
-        except (ImportError, ValueError) as error:
-            raise RuntimeError(
-                'install PyGObject and the GStreamer Gst/App/Video/WebRTC typelibs'
-            ) from error
+        Gst, GstVideo, GstWebRTC = load_gstreamer()
 
         self.gst = Gst
         self.video_type = GstVideo

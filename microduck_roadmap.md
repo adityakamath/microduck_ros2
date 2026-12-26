@@ -25,7 +25,7 @@ This roadmap covers the ROS 2 integration for Microduck. Checked items have been
 
 Testable without hardware.
 
-- [ ] Run the WebRTC smoke checks on a host with PyGObject and GStreamer, to cover the camera distortion, command, and clock changes end to end.
+- [x] Run the WebRTC smoke checks in the pixi environment on macOS. All three scenarios pass with the camera distortion, command, and clock changes. The scenarios do not assert the distortion values or the clock drift, which the unit tests cover.
 - [x] Add CI for lint, build and unit tests on ROS 2 Lyrical. Document the supported distribution and installation prerequisites.
 - [ ] Add the offline smoke checks to CI.
 - [ ] Add deliberate Steam Deck takeover during navigation. Cancel the active Nav2 goal and switch velocity ownership to teleop. Test cancellation, simultaneous inputs, stale Joy, release-to-stop, and the requirement for a new goal to resume navigation.

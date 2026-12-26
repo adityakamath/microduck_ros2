@@ -15,7 +15,6 @@ from geometry_msgs.msg import PointStamped, PoseStamped, TwistStamped
 import gi
 from lifecycle_msgs.msg import State
 from lifecycle_msgs.srv import GetState
-from microduck_bridge_node.node import API_VERSION
 from nav2_msgs.action import FollowWaypoints
 from nav2_msgs.srv import ManageLifecycleNodes
 import rclpy
@@ -25,6 +24,11 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, Imu, JointState, Joy
 from std_srvs.srv import SetBool, Trigger
 
+# The bridge import comes first: it loads the GStreamer libraries that gi needs on macOS.
+from microduck_bridge_node.node import API_VERSION  # noqa: E402, I100
+from microduck_bridge_node.webrtc import load_gstreamer  # noqa: E402, I100
+
+load_gstreamer()
 gi.require_version('Gst', '1.0')
 gi.require_version('GstWebRTC', '1.0')
 from gi.repository import GLib, Gst, GstWebRTC  # noqa: E402, I100

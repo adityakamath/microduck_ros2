@@ -67,7 +67,23 @@ sudo apt install python3-gi gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 \
   gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-nice gstreamer1.0-libav
 ```
 
-On macOS, the [GStreamer 1.28.5 universal runtime](https://gstreamer.freedesktop.org/data/pkg/osx/1.28.5/) includes rswebrtc and the WebRTC plugins. Install PyGObject in the Python environment that runs ROS 2.
+On macOS with [pixi](https://pixi.sh) (RoboStack), add the official GStreamer wheels to the ROS environment. conda-forge has no `rswebrtc` or `libnice`. The override keeps `setuptools` below 80, which `colcon build --symlink-install` needs. The bridge loads the wheel libraries itself, so no environment variables are needed.
+
+```toml
+[target.osx-arm64.dependencies]
+pygobject = "*"
+
+[target.osx-arm64.pypi-dependencies]
+gstreamer-libs = "==1.28.10"
+gstreamer-plugins-libs = "==1.28.10"
+gstreamer-plugins = "==1.28.10"
+gstreamer-plugins-gpl-restricted = "==1.28.10"  # x264enc, for the smoke checks
+gstreamer-python = "==1.28.10"
+gstreamer-cli = "==1.28.10"
+
+[pypi-options.dependency-overrides]
+setuptools = "<80"
+```
 
 Install rswebrtc for the GStreamer runtime if your distribution ships it separately. The source build instructions are in [gst-plugins-rs](https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs). Check that the selected runtime can load the required elements before launching.
 
