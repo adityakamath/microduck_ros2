@@ -69,3 +69,14 @@ def test_ros_clock_offset_follows_a_stepped_system_clock():
     now.nanoseconds += 60 * 10**9
     Bridge._tick(bridge)
     assert abs(bridge.ros_clock_offset - first - 60 * 10**9) < 10**9
+
+
+def test_a_quiet_topic_stays_advertised():
+    retired = []
+    bridge = SimpleNamespace(
+        commands=None,
+        outputs={'head_imu/data': object()},
+        _retire=retired.append,
+    )
+    Bridge._refresh_endpoints(bridge)
+    assert retired == []

@@ -134,7 +134,7 @@ From the repository directory, source the built workspace and run the local WebR
 python3 scripts/offline_smoke.py all
 ```
 
-- `deck` checks the Steam Deck drive input and release through `joy_teleop`, lazy discovery and retirement of bridge endpoints, and telemetry recovery after reconnect.
+- `deck` checks the Steam Deck drive input and release through `joy_teleop`, lazy discovery of bridge endpoints, their removal on disconnect, and telemetry recovery after reconnect.
 - `teleop` checks disarmed input, speed limits, command expiry, and propagation of a robot service refusal.
 - `navigation` checks the Nav2 waypoint action, stopping for a ToF obstacle, and disarming when localization is lost.
 

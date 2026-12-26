@@ -273,10 +273,9 @@ def run(mode, log):
                 name='late head IMU',
             )
             head_present = False
-            wait(
-                lambda: graph_publisher('/head_imu/data', False),
-                name='retired head IMU',
-            )
+            quiet_until = time.monotonic() + 3.0
+            wait(lambda: time.monotonic() >= quiet_until, name='quiet head IMU')
+            assert graph_publisher('/head_imu/data')
             gaze = consumer.create_publisher(PointStamped, 'control/look_at', 1)
             wait(
                 lambda: graph_subscription('/control/look_at'),

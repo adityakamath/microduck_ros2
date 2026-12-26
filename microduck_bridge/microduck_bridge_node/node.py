@@ -135,7 +135,6 @@ class Bridge(Node):
         self.publish_map_tf = self.get_parameter('publish_map_tf').value
 
         self.outputs = {}
-        self.last_output = {}
         # These are snapshots and event streams. Keep their most recent state for this session.
         self.snapshots = {*STATUS_TOPICS.values(), '/diagnostics', 'map', 'map/keyframes'}
         self.status_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -478,24 +477,16 @@ class Bridge(Node):
                 qos = 10
             publisher = self.create_publisher(type(message), topic, qos)
             self.outputs[topic] = publisher
-        self.last_output[topic] = time.monotonic()
         publisher.publish(message)
 
     def _retire(self, topic):
         publisher = self.outputs.pop(topic, None)
-        self.last_output.pop(topic, None)
         if publisher is not None:
             self.destroy_publisher(publisher)
 
     def _refresh_endpoints(self):
         if self.commands is not None:
             self.commands.refresh_subscriptions()
-        now = time.monotonic()
-        for topic, last_seen in list(self.last_output.items()):
-            # Health RPCs arrive every two seconds. Streaming topics can expire sooner.
-            timeout = 2.0 if topic in self.sensor_topics else 5.0
-            if topic not in self.snapshots and now - last_seen >= timeout:
-                self._retire(topic)
 
     def _status(self, name, level, summary, values):
         return DiagnosticStatus(

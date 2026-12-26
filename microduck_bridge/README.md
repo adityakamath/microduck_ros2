@@ -41,7 +41,7 @@ Use `robot_description:=false` if another launch already runs `robot_state_publi
 
 High-rate sensors and per-tick status use best-effort sensor QoS. Low-rate status topics offer transient-local durability. Diagnostic fields use individual keys such as `loop.hz` and `limited_by[0]`. For example, `ros2 topic hz /camera/image_raw` checks the image stream, and `ros2 topic echo /robot/safety_status --qos-reliability best_effort` displays the safety flags.
 
-The bridge advertises data topics on the first corresponding sample. Continuous topics disappear after a short gap or when the session disconnects. The map and status snapshots are retained for late subscribers during the session. `/diagnostics` can report a missing sensor or a disconnected robot even when that sensor's data topic is absent.
+The bridge advertises data topics on the first corresponding sample. A topic stays advertised through a gap in its data, so a subscriber does not miss the first messages when data returns. Data topics disappear when the session disconnects. The map and status snapshots are retained for late subscribers during the session. `/diagnostics` can report a missing sensor or a disconnected robot even when that sensor's data topic is absent.
 
 With motion enabled, the bridge checks ROS discovery four times a second and subscribes only when a publisher advertises the matching topic and message type. Command input is volatile. For a one-shot command, keep the publisher alive until the subscriber matches. Service endpoints follow the robot's command interface independently of topic discovery.
 

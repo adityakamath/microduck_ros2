@@ -5,7 +5,7 @@ This roadmap covers the ROS 2 integration for Microduck. Checked items have been
 ## Current stack
 
 - [x] Bridge robot data and commands over WebRTC. Expose joints, IMUs, camera and available intrinsics, ToF, audio when offered, odometry, localization, maps, and robot status through ROS interfaces.
-- [x] Advertise bridge data topics as samples become available and retire them when appropriate. Attach command subscriptions when compatible publishers are discovered. Exercise endpoint discovery and disconnect cleanup in WebRTC loopback.
+- [x] Advertise bridge data topics as samples become available and retire them on disconnect. Attach command subscriptions when compatible publishers are discovered. Exercise endpoint discovery and disconnect cleanup in WebRTC loopback.
 - [x] Vendor `microduck_description` locally and publish the robot model and its TF chain from the bridge and `robot_state_publisher`.
 - [x] Gate motion by arming state, command freshness, robot safety and, in navigation mode, localization health. Exercise command and stop paths in WebRTC loopback.
 - [x] Provide observe, teleop, and navigation profiles with RViz support. Exercise the Steam Deck layout with synthetic `Joy` through `joy_teleop` and an external driver interface.
@@ -27,10 +27,10 @@ Testable without hardware.
 
 - [x] Run the WebRTC smoke checks in the pixi environment on macOS. All three scenarios pass with the camera distortion, command, and clock changes. The scenarios do not assert the distortion values or the clock drift, which the unit tests cover.
 - [x] Add CI for lint, build and unit tests on ROS 2 Lyrical. Document the supported distribution and installation prerequisites.
-- [ ] Add the offline smoke checks to CI.
+- [x] Add the offline smoke checks to CI. They run in the macOS pixi job. The Linux job does not run them, because it installs no `webrtcsink`.
 - [ ] Add deliberate Steam Deck takeover during navigation. Cancel the active Nav2 goal and switch velocity ownership to teleop. Test cancellation, simultaneous inputs, stale Joy, release-to-stop, and the requirement for a new goal to resume navigation.
 - [ ] Validate Nav2 against the external simulator once its daemons provide a map and live localization.
-- [ ] Review whether data topics should be retired after a short gap. A subscriber can miss the first messages when a topic returns.
+- [x] Review whether data topics should be retired after a short gap. They are not: a subscriber could miss the first messages when a topic returned. A topic now stays until the session disconnects.
 - [ ] Review a recorded session in RViz and confirm the model, camera, map, and static TF render correctly during replay.
 
 ## New features
