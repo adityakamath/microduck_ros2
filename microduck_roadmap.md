@@ -29,7 +29,10 @@ Testable without hardware.
 - [x] Add CI for lint, build and unit tests on ROS 2 Lyrical. Document the supported distribution and installation prerequisites.
 - [x] Add the offline smoke checks to CI. They run in the macOS pixi job. The Linux job does not run them, because it installs no `webrtcsink`.
 - [ ] Add deliberate Steam Deck takeover during navigation. Cancel the active Nav2 goal and switch velocity ownership to teleop. Test cancellation, simultaneous inputs, stale Joy, release-to-stop, and the requirement for a new goal to resume navigation.
-- [ ] Validate Nav2 against the external simulator once its daemons provide a map and live localization.
+- [x] Run Nav2 against the external simulator through the bridge, with the real `mapd`, `tofd` and `mediad`. One of two short goals succeeded; the other stopped with "collision ahead".
+- [x] Use the robot's own motion values: `pad_drive` speed limits, `autod` walking floor, start kick, turn rate and obstacle behaviour (stop walking, keep turning).
+- [ ] After that change, turns pass the collision monitor, but five short simulator goals still failed: no progress (the checker counts position only, not turning) and "collision ahead". Decide how to treat the Nav2 checks that the robot does not have.
+- [ ] Give the first goal a connected map. The ToF does not see the floor around the duck, so it starts on a small known island and the planner (`allow_unknown: false`) finds no path until the duck has walked.
 - [x] Review whether data topics should be retired after a short gap. They are not: a subscriber could miss the first messages when a topic returned. A topic now stays until the session disconnects.
 - [ ] Review a recorded session in RViz and confirm the model, camera, map, and static TF render correctly during replay.
 

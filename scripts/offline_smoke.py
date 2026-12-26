@@ -303,7 +303,7 @@ def run(mode, log):
             drive_joy([7])  # L3 arms
             drive_joy([8], [0.0, 1.0, 0.0, 0.0, 0.0, 0.0])
             wait(moving, name='Steam Deck R3 drive')
-            assert moves[-1][1]['vx'] == 0.2
+            assert moves[-1][1]['vx'] == 0.4
             went_at = moves[-1][0]
             drive_joy()
             wait(
@@ -354,7 +354,7 @@ def run(mode, log):
             assert armed.success, armed.message
 
             wait(lambda: (publish_drive(0.6) or moving()), name='bounded velocity')
-            assert moves[-1][1]['vx'] == 0.2
+            assert moves[-1][1]['vx'] == 0.4
             went_at = moves[-1][0]
             wait(
                 lambda: moves[-1][0] > went_at and not any(moves[-1][1].values()),

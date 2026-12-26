@@ -13,7 +13,7 @@ from rclpy.qos import DurabilityPolicy, qos_profile_sensor_data, QoSProfile
 from rclpy.time import Time
 from std_srvs.srv import SetBool, Trigger
 
-from .motion import planar_velocity
+from .motion import planar_velocity, walkable
 
 
 class MotionGate(Node):
@@ -25,7 +25,7 @@ class MotionGate(Node):
             raise ValueError('source must be teleop or navigation')
         self.limits = tuple(
             self.declare_parameter(name, default).value
-            for name, default in (('max_vx', 0.2), ('max_vy', 0.15), ('max_yaw_rate', 0.8))
+            for name, default in (('max_vx', 0.4), ('max_vy', 0.3), ('max_yaw_rate', 1.0))
         )
         self.command_timeout = self.declare_parameter('command_timeout', 0.25).value
         if not all(math.isfinite(limit) and limit >= 0.0 for limit in self.limits):
@@ -38,6 +38,7 @@ class MotionGate(Node):
         self.localization_stamp = None
         self.armed_at = None
         self.last_motion_at = None
+        self.walk_started_ns = None
 
         self.output = self.create_publisher(TwistStamped, 'control/cmd_vel', 1)
         self.status = self.create_publisher(
@@ -142,6 +143,7 @@ class MotionGate(Node):
 
     def _zero(self):
         self.last_motion_at = None
+        self.walk_started_ns = None
         command = TwistStamped()
         command.header.stamp = self.get_clock().now().to_msg()
         command.header.frame_id = 'trunk_base'
@@ -167,6 +169,15 @@ class MotionGate(Node):
         if values is None:
             self._report('Rejected a non-finite or non-planar command', warning=True)
             return
+        if self.source == 'navigation':
+            # Nav2 has no gait floor of its own; the robot's autonomy applies one.
+            vx, vy, yaw = values
+            if vx <= 0.01:
+                self.walk_started_ns = None
+            elif self.walk_started_ns is None:
+                self.walk_started_ns = steady_now
+            walking_s = (steady_now - (self.walk_started_ns or steady_now)) / 1e9
+            values = (walkable(vx, walking_s, self.limits[0]), vy, yaw)
         command.header.frame_id = 'trunk_base'
         command.twist.linear.x, command.twist.linear.y, command.twist.angular.z = values
         # Preserve the producer stamp. Forward each command once so a dead publisher cannot

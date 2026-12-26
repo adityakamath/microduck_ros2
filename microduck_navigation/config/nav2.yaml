@@ -38,18 +38,20 @@ controller_server:
       stateful: true
     FollowPath:
       plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
-      desired_linear_vel: 0.2
+      max_linear_vel: 0.4
       lookahead_dist: 0.35
       use_velocity_scaled_lookahead_dist: false
-      min_approach_linear_velocity: 0.08
-      approach_velocity_scaling_dist: 0.35
+      min_approach_linear_velocity: 0.15
+      approach_velocity_scaling_dist: 0.4
       use_rotate_to_heading: true
-      rotate_to_heading_angular_vel: 0.65
-      max_angular_accel: 1.2
+      rotate_to_heading_angular_vel: 0.9
+      rotate_to_heading_min_angle: 0.7
+      # The robot turns without a ramp, and the odometry has no measured speed to ramp from.
+      max_angular_accel: 18.0
       use_collision_detection: true
       max_allowed_time_to_collision_up_to_carrot: 1.0
       regulated_linear_scaling_min_radius: 0.45
-      regulated_linear_scaling_min_speed: 0.08
+      regulated_linear_scaling_min_speed: 0.15
       allow_reversing: false
 
 global_costmap:
@@ -114,8 +116,12 @@ collision_monitor:
     polygons: [FrontStop]
     FrontStop:
       type: polygon
-      points: "[[0.08, 0.13], [0.37, 0.13], [0.37, -0.13], [0.08, -0.13]]"
-      action_type: stop
+      # The robot's autonomy at an obstacle: no walking, but it keeps turning. 0.33 m is its
+      # STOP_M beyond the beak, 0.12 m its HALF_WIDTH_M.
+      points: "[[0.08, 0.12], [0.33, 0.12], [0.33, -0.12], [0.08, -0.12]]"
+      action_type: limit
+      linear_limit: 0.0
+      angular_limit: 1.0
       min_points: 1
       visualize: true
       polygon_pub_topic: collision_monitor/front_stop
