@@ -19,8 +19,10 @@ Current priority is reliable navigation in the external MuJoCo simulator through
 
 ## Next simulation work, in order
 
-- [ ] Diagnose collision failures using recorded ToF, transforms, robot footprint, costmaps, and requested/applied velocity. Distinguish real obstacles from floor returns, stale observations, and geometry or timing errors. Verify clear-path travel, blocked forward travel, and turning at an obstacle.
-- [ ] Add a repeatable external-simulator navigation runner. Reuse the external simulator and real daemons, and retain scene settings, ROS parameters, goal results, and logs for successful and failing runs. Keep the existing synthetic WebRTC smoke checks as the faster regression check.
+- [x] Add a [goal runner](microduck_navigation/README.md#goal-runs-in-external-mujoco) for the external simulator. It keeps parameters, results, timelines, costmaps and ToF points for each goal.
+- [x] Diagnose the goal failures. "Collision ahead" was a real object beside the goal. "Failed to make progress" comes from the simulated gait, which often does not start a turn from a stand at the robot's 0.9 rad/s. One of six goals succeeded.
+- [ ] Decide how to get reliable turns in the simulator without changing the robot's values: a newer walking policy, a fix in the simulator, or a simulator-only turn speed. Measure turning on a real duck when one is available.
+- [ ] Verify clear-path travel, blocked forward travel, and turning at an obstacle after turns are reliable.
 - [ ] Add deliberate Steam Deck takeover during navigation. Cancel the Nav2 goal and switch velocity ownership to teleop. Exercise simultaneous inputs, stale Joy, release-to-stop, and the requirement for a new goal to resume navigation.
 - [ ] Review a recorded simulator session in RViz. Confirm the robot model, camera, map, and static TF render correctly during isolated replay.
 

@@ -47,6 +47,15 @@ Use a disposable simulator state directory for each run. Keep the ROS motion gat
 5. From the sourced ROS workspace at the repository root, run `python3 scripts/check_sim_plan.py`. It checks live localization and TF, asks Nav2's `ComputePathToPose` for a goal 35 cm to the left of the current heading, and checks the start, goal and path poses against the observed free cells. It sends no drive commands. A pass establishes planning connectivity only. Footprint clearance and execution still need separate checks.
 6. Stop bringup and run `scripts/duck-sim down` with the same simulator environment.
 
+## Goal runs in external MuJoCo
+
+With the simulator and navigation bringup running and the duck mapped, run `python3 scripts/run_sim_goals.py --goals 5`. It **arms the motion gate and drives**, so use it only with a simulated duck. It picks short goals on observed free floor. For each goal it keeps the result, pose and velocity timeline, local costmap, ToF points, and the lethal cells near the duck, with the Nav2 parameters, in `sim-runs/`. `--self-check` tests its geometry without ROS.
+
+Findings from 2026-12-31 (apartment scene, one duck):
+
+- Turns from a stand are unreliable in the simulated gait, also without ROS. In four tries each of 4 s, `+0.9` rad/s started 0 turns, `-0.9` 2, `+1.0` 2 and `-1.0` 4. Goals that need a turn on the spot can therefore fail with "Failed to make progress".
+- One "collision ahead" stop was a real object: the ToF saw it 0.4 m ahead, beside the goal.
+
 ## Named places and routes
 
 Give each onboard map a distinct `--map-id` and places file. This is a label supplied by the operator. Use a new label and file after replacing or rebuilding the map. `save` captures the current localized planar pose. `route` stores the listed place names in order. `go` and `follow` send goals to the existing Nav2 action servers after checking for fresh localization. Arm the navigation profile before sending a goal.
