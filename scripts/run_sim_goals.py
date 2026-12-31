@@ -65,7 +65,8 @@ def nearest_lethal(grid, pose, limit=0.6):
 
 
 def self_check():
-    free = dict(x=-1.0, y=-1.0, resolution=0.05, width=40, height=40, data=[0] * 1600)
+    free = {'x': -1.0, 'y': -1.0, 'resolution': 0.05, 'width': 40, 'height': 40,
+            'data': [0] * 1600}
     gx, gy, _ = pick_goal(free, (0.0, 0.0, 0.0))
     assert math.isclose(gx, 0.6) and math.isclose(gy, 0.0, abs_tol=1e-9)
     assert pick_goal(dict(free, data=[-1] * 1600), (0.0, 0.0, 0.0)) is None
@@ -139,9 +140,9 @@ def run(args):
 
     def grid_of(msg):
         info = msg.info
-        return dict(x=info.origin.position.x, y=info.origin.position.y,
-                    resolution=info.resolution, width=info.width, height=info.height,
-                    data=list(msg.data))
+        return {'x': info.origin.position.x, 'y': info.origin.position.y,
+                'resolution': info.resolution, 'width': info.width, 'height': info.height,
+                'data': list(msg.data)}
 
     def velocities():
         return {name: [round(latest[name].twist.linear.x, 3),
@@ -181,9 +182,9 @@ def run(args):
         began = time.monotonic()
         while not outcome.done() and time.monotonic() - began < args.timeout:
             spin(0.2)
-            record['timeline'].append(dict(
-                t=round(time.monotonic() - began, 1), pose=planar('map', 'base_link'),
-                velocity=velocities()))
+            record['timeline'].append({
+                't': round(time.monotonic() - began, 1), 'pose': planar('map', 'base_link'),
+                'velocity': velocities()})
         if not outcome.done():
             wait(handle.cancel_goal_async().done, 'cancel')
             return 'timeout'
@@ -198,7 +199,7 @@ def run(args):
             spin(args.pause)
             start = planar('map', 'base_link')
             goal = pick_goal(grid_of(latest['map']), start, args.turn)
-            record = dict(goal_number=number, start=start, goal=goal, timeline=[])
+            record = {'goal_number': number, 'start': start, 'goal': goal, 'timeline': []}
             results.append(record)
             if goal is None:
                 record['result'] = 'no free goal on the observed map'
@@ -214,9 +215,9 @@ def run(args):
                           lethal_ahead_left=nearest_lethal(local, here)[:20])
             if 'tof' in latest:
                 cloud = latest['tof']
-                record['tof'] = dict(frame=cloud.header.frame_id, points=[
+                record['tof'] = {'frame': cloud.header.frame_id, 'points': [
                     [round(float(v), 3) for v in p] for p in point_cloud2.read_points_list(
-                        cloud, field_names=('x', 'y', 'z'), skip_nans=True)])
+                        cloud, field_names=('x', 'y', 'z'), skip_nans=True)]}
             print(f'goal {number}: {record["result"]}; {record["remaining"]:.2f} m left; '
                   f'nearest lethal (forward, left): {record["lethal_ahead_left"][:3]}', flush=True)
     finally:
