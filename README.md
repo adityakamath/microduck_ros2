@@ -137,6 +137,7 @@ python3 scripts/offline_smoke.py all
 - `deck` checks the Steam Deck drive input and release through `joy_teleop`, lazy discovery of bridge endpoints, their removal on disconnect, and telemetry recovery after reconnect.
 - `teleop` checks disarmed input, speed limits, command expiry, and propagation of a robot service refusal.
 - `navigation` checks the Nav2 waypoint action, stopping for a ToF obstacle, and disarming when localization is lost.
+- `progress` checks that Nav2 keeps a goal active through nine seconds of turning, allows walking afterward, and aborts when the simulated body stays still.
 
 Pass an individual scenario instead of `all` to run it on its own. Use a ROS middleware that supports localhost discovery. The runner defaults to domain 93 and checks that it is empty before each scenario. Choose another unused domain with `--domain` if needed. ROS launch logs go to `smoke-logs/` by default, or to the directory passed with `--logs`. The fixture additionally needs the GStreamer `webrtcsink` and `x264enc` elements. Nav2 and `joy_teleop` must be available in the sourced workspace for their respective scenarios.
 

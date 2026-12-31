@@ -10,12 +10,13 @@ import socket
 import subprocess
 import time
 
+from action_msgs.msg import GoalStatus
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus
 from geometry_msgs.msg import PointStamped, PoseStamped, TwistStamped
 import gi
 from lifecycle_msgs.msg import State
 from lifecycle_msgs.srv import GetState
-from nav2_msgs.action import FollowWaypoints
+from nav2_msgs.action import FollowWaypoints, NavigateToPose
 from nav2_msgs.srv import ManageLifecycleNodes
 import rclpy
 from rclpy.action import ActionClient
@@ -35,7 +36,7 @@ from gi.repository import GLib, Gst, GstWebRTC  # noqa: E402, I100
 
 
 def run(mode, log):
-    profile = 'teleop' if mode == 'deck' else mode
+    profile = {'deck': 'teleop', 'progress': 'navigation'}.get(mode, mode)
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
@@ -109,6 +110,7 @@ def run(mode, log):
     sink.connect('consumer-added', add_channel)
     sender.set_state(Gst.State.PLAYING)
     consumer = Node('microduck_test_subscriber')
+    actions = []
     seen = {}
     consumer.create_subscription(
         JointState,
@@ -144,26 +146,38 @@ def run(mode, log):
         stderr=subprocess.STDOUT,
         start_new_session=True,
     )
-    x, yaw = 0.0, 0.0
+    x, y = 0.0, 0.0
+    yaw = math.pi if mode == 'progress' else 0.0
+    frozen = False
+    yaw_rate_limit = 0.2 if mode == 'progress' else math.inf
     next_sample = 0.0
     localized = True
     obstacle = False
     head_present = False
 
     def tick():
-        nonlocal next_sample, x, yaw
+        nonlocal next_sample, x, y, yaw
         now = time.monotonic()
         opened = (
             channels
             and channels[-1].get_property('ready-state') == GstWebRTC.WebRTCDataChannelState.OPEN
         )
         if opened and 'robot.subscribe' in subscribed and now >= next_sample:
+            dt = 0.02 if not next_sample else min(now - (next_sample - 0.02), 0.1)
             next_sample = now + 0.02
             ch = channels[-1]
             stamp = time.monotonic_ns()
-            if moves and now - moves[-1][0] < 0.4:
-                x += moves[-1][1]['vx'] * 0.02
-                yaw += moves[-1][1]['vyaw'] * 0.02
+            if moves and now - moves[-1][0] < 0.4 and not frozen:
+                command = moves[-1][1]
+                if mode == 'progress':
+                    # A slow turn must outlast the progress timeout without translating.
+                    vx, vy = command['vx'], command['vy']
+                    x += (math.cos(yaw) * vx - math.sin(yaw) * vy) * dt
+                    y += (math.sin(yaw) * vx + math.cos(yaw) * vy) * dt
+                    yaw += max(-yaw_rate_limit, min(yaw_rate_limit, command['vyaw'])) * dt
+                else:
+                    x += command['vx'] * 0.02
+                    yaw += command['vyaw'] * 0.02
             send(
                 ch,
                 {
@@ -176,7 +190,7 @@ def run(mode, log):
                             'gyro': [0, 0, 0],
                             'quat': [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)],
                         },
-                        'odom': {'position': [x, 0, 0.105], 'yaw': yaw},
+                        'odom': {'position': [x, y, 0.105], 'yaw': yaw},
                         'safety': {'fallen': False, 'limp': False, 'picked_up': False},
                         'frames': {'tof': {'pos': [0.06, 0, 0.10], 'quat': [1, 0, 0, 0]}},
                     },
@@ -184,7 +198,7 @@ def run(mode, log):
             )
             if 'map.stream' in subscribed:
                 map_pose = (
-                    {'pose': {'x': x, 'y': 0, 'yaw': yaw}} if localized else {'lost': 'carried'}
+                    {'pose': {'x': x, 'y': y, 'yaw': yaw}} if localized else {'lost': 'carried'}
                 )
                 send(ch, {'method': 'map.state', 'params': {'t_ns': stamp, **map_pose}})
             if head_present and 'head_imu.stream' in subscribed:
@@ -301,8 +315,11 @@ def run(mode, log):
             wait(lambda: joy.get_subscription_count() > 0, name='external Joy subscriber')
             drive_joy()
             drive_joy([7])  # L3 arms
-            drive_joy([8], [0.0, 1.0, 0.0, 0.0, 0.0, 0.0])
-            wait(moving, name='Steam Deck R3 drive')
+            # Hold R3 until the duck moves: arming can take longer than one short press.
+            wait(
+                lambda: joy_sample([8], [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]) or moving(),
+                name='Steam Deck R3 drive',
+            )
             assert moves[-1][1]['vx'] == 0.4
             went_at = moves[-1][0]
             drive_joy()
@@ -387,6 +404,7 @@ def run(mode, log):
                 )
 
             waypoints = ActionClient(consumer, FollowWaypoints, 'follow_waypoints')
+            actions.append(waypoints)
             nav_state = consumer.create_client(GetState, 'bt_navigator/get_state')
             waypoint_state = consumer.create_client(GetState, 'waypoint_follower/get_state')
             end = time.monotonic() + 40
@@ -403,42 +421,92 @@ def run(mode, log):
             wait(lambda: localization_is(DiagnosticStatus.OK), name='fresh localization')
             armed = call(arm, SetBool.Request(data=True))
             assert armed.success, armed.message
-            goal = FollowWaypoints.Goal()
-            for x_target in (0.85, 1.0):
-                pose = PoseStamped()
-                pose.header.frame_id = 'map'
-                pose.header.stamp = consumer.get_clock().now().to_msg()
-                pose.pose.position.x = x_target
-                pose.pose.orientation.w = 1.0
-                goal.poses.append(pose)
+            if mode == 'progress':
+                nav = ActionClient(consumer, NavigateToPose, 'navigate_to_pose')
+                actions.append(nav)
+                wait(nav.server_is_ready, name='Nav2 NavigateToPose')
 
-            def send_waypoints():
-                sent = waypoints.send_goal_async(goal)
-                wait(sent.done, name='Nav2 goal receipt')
-                handle = sent.result()
-                assert handle.accepted, 'Nav2 rejected the test waypoints'
-                return handle, handle.get_result_async()
+                def send_goal():
+                    goal = NavigateToPose.Goal()
+                    goal.pose.header.frame_id = 'map'
+                    goal.pose.header.stamp = consumer.get_clock().now().to_msg()
+                    goal.pose.pose.position.x = 0.85
+                    goal.pose.pose.orientation.w = 1.0
+                    sent = nav.send_goal_async(goal)
+                    wait(sent.done, name='progress goal accepted')
+                    handle = sent.result()
+                    assert handle.accepted
+                    return handle, handle.get_result_async()
 
-            handle, result = send_waypoints()
-            wait(moving, seconds=25, name='Nav2 nonzero velocity at WebRTC')
-            obstacle = True
-            wait(lambda: not any(moves[-1][1].values()), name='ToF stop zero via Nav2')
-            obstacle = False
-            wait(
-                lambda: moving() or result.done(),
-                name='Nav2 response after the obstacle clears',
-            )
-            # The planner may abort a path blocked by the test obstacle.
-            if result.done():
+                handle, result = send_goal()
+                wait(
+                    lambda: moves and abs(moves[-1][1]['vyaw']) > 0.1,
+                    name='initial rotation command',
+                )
+                started = time.monotonic()
+                start_yaw = yaw
+                while time.monotonic() - started < 9.0:
+                    tick()
+                    assert not result.done(), 'Navigation aborted while making angular progress'
+                    assert math.hypot(x, y) < 0.08, 'Expected an in-place turn'
+                assert abs(math.remainder(yaw - start_yaw, math.tau)) > 0.5
+                print('PASS: turning without translation stays active beyond 8 s', flush=True)
+                yaw_rate_limit = math.inf
+                wait(lambda: math.hypot(x, y) > 0.1, name='walking after rotation')
+                assert not result.done() or result.result().status == GoalStatus.STATUS_SUCCEEDED
+                cancel = handle.cancel_goal_async()
+                wait(cancel.done, name='cancel turning goal')
+                wait(result.done, name='turning goal finished')
+
+                # The same valid command stream now reaches a body that cannot move.
+                frozen = True
+                handle, result = send_goal()
+                stalled_at = time.monotonic()
+                wait(result.done, seconds=15, name='stationary robot progress timeout')
+                outcome = result.result()
+                assert outcome.status == GoalStatus.STATUS_ABORTED, outcome
+                assert 'progress' in outcome.result.error_msg.lower(), outcome.result
+                assert time.monotonic() - stalled_at >= 7.5
+                print('PASS: a stationary body aborts for failure to make progress', flush=True)
+            else:
+                goal = FollowWaypoints.Goal()
+                for x_target in (0.85, 1.0):
+                    pose = PoseStamped()
+                    pose.header.frame_id = 'map'
+                    pose.header.stamp = consumer.get_clock().now().to_msg()
+                    pose.pose.position.x = x_target
+                    pose.pose.orientation.w = 1.0
+                    goal.poses.append(pose)
+
+                def send_waypoints():
+                    sent = waypoints.send_goal_async(goal)
+                    wait(sent.done, name='Nav2 goal receipt')
+                    handle = sent.result()
+                    assert handle.accepted, 'Nav2 rejected the test waypoints'
+                    return handle, handle.get_result_async()
+
                 handle, result = send_waypoints()
-                wait(moving, name='new Nav2 goal after the obstacle clears')
-            localized = False
-            wait(lambda: localization_is(DiagnosticStatus.WARN), name='lost localization')
-            response = call(arm, SetBool.Request(data=True))
-            assert not response.success and 'fresh localized pose' in response.message, response
-            cancel = handle.cancel_goal_async()
-            wait(cancel.done, name='cancel goal')
-            wait(result.done, name='waypoint action finishes')
+                wait(moving, seconds=25, name='Nav2 nonzero velocity at WebRTC')
+                obstacle = True
+                wait(lambda: not any(moves[-1][1].values()), name='ToF stop zero via Nav2')
+                obstacle = False
+                wait(
+                    lambda: moving() or result.done(),
+                    name='Nav2 response after the obstacle clears',
+                )
+                # The planner may abort a path blocked by the test obstacle.
+                if result.done():
+                    handle, result = send_waypoints()
+                    wait(moving, name='new Nav2 goal after the obstacle clears')
+                localized = False
+                wait(lambda: localization_is(DiagnosticStatus.WARN), name='lost localization')
+                response = call(arm, SetBool.Request(data=True))
+                assert (
+                    not response.success and 'fresh localized pose' in response.message
+                ), response
+                cancel = handle.cancel_goal_async()
+                wait(cancel.done, name='cancel goal')
+                wait(result.done, name='waypoint action finishes')
             manager = consumer.create_client(
                 ManageLifecycleNodes, 'lifecycle_manager_navigation/manage_nodes'
             )
@@ -447,7 +515,8 @@ def run(mode, log):
                 ManageLifecycleNodes.Request(command=ManageLifecycleNodes.Request.SHUTDOWN),
             )
             assert shutdown.success, 'Nav2 lifecycle shutdown failed'
-            print('PASS: Nav2 waypoints, ToF stop, and lost localization', flush=True)
+            if mode != 'progress':
+                print('PASS: Nav2 waypoints, ToF stop, and lost localization', flush=True)
     finally:
         try:
             if launch.poll() is None:
@@ -463,6 +532,9 @@ def run(mode, log):
                     pass
                 launch.wait()
         finally:
+            # An action client keeps its node in the graph until destroyed.
+            for action in actions:
+                action.destroy()
             consumer.destroy_node()
             sender.set_state(Gst.State.NULL)
 
@@ -487,7 +559,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         'scenario',
-        choices=('all', 'deck', 'teleop', 'navigation'),
+        choices=('all', 'deck', 'teleop', 'navigation', 'progress'),
         default='all',
         nargs='?',
     )
@@ -519,7 +591,10 @@ def main():
     ]
     if missing:
         parser.error('GStreamer elements unavailable: ' + ', '.join(missing))
-    modes = ('deck', 'teleop', 'navigation') if args.scenario == 'all' else (args.scenario,)
+    modes = (
+        ('deck', 'teleop', 'navigation', 'progress')
+        if args.scenario == 'all' else (args.scenario,)
+    )
     for mode in modes:
         log_path = args.logs / f'{mode}.log'
         print(f'Running {mode}; bringup log: {log_path}', flush=True)

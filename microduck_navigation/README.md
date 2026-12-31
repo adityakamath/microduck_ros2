@@ -8,6 +8,45 @@ For navigation, launch with `mode:=navigation rviz:=true`. Wait for an onboard m
 
 `microduck_navigation/navigation.launch.py` can also run alongside an existing bridge and control gate, using the same topics and frames.
 
+Nav2 uses `PoseProgressChecker` so turning in place counts as progress. Moving more than 0.08 m or changing heading by more than 0.5 rad (about 29°) from the last recorded pose resets the eight-second timer. If neither happens in time, the controller reports a failure to make progress.
+
+## First plan in external MuJoCo
+
+Use a disposable simulator state directory for each run. Keep the ROS motion gate disarmed. The setup motions below go directly to the simulator's local robotd socket. Only use them in this simulated scene.
+
+1. In a separate copy of `microduck_rl` (tested at `8d0db74`), copy `scene_backlash.xml` to `scene_apartment_backlash.xml` beside it. Add `<include file="apartment.xml" />` after the robot include and remove the floor geom. The apartment supplies the floor. Keep the backlash keyframes.
+2. Start the firmware's `scripts/duck-sim` with the environment below. This requires the local simulator changes that launch mapd and connect mediad to its socket. Wait for the duck to stand.
+
+   ```sh
+   export DUCK_SIM_STATE="$(mktemp -d /tmp/duck.XXXXXX)"
+   export DUCK_SIM_RL=/path/to/microduck_rl
+   export DUCK_SIM_SCENE=apartment_backlash DUCK_SIM_KEYFRAME=SIT
+   export DUCK_SIM_CAMERAS=a DUCK_SIM_VIEWER=0
+   scripts/duck-sim
+   target/debug/robotctl --map-socket "$DUCK_SIM_STATE/duck-a-map.sock" map status
+   ```
+
+3. If the mapper reports `lost (sat)`, run the same command with `map wipe` in place of `map status` **only on this newly created disposable map**. Confirm the socket path before accepting. Wait for a localized pose. Start [navigation bringup](../README.md) with `mode:=navigation signaller:=ws://127.0.0.1:8443`.
+4. A stationary scan can leave unknown cells between the duck and its first observations. In the simulator shell, request a turn, pause for mapping, then walk into the observed area. These timed inputs can produce different final poses. Check the resulting plan before trying navigation.
+
+   ```sh
+   python3 - "$DUCK_SIM_STATE/duck-a.sock" <<'PY'
+   import json, socket, sys, time
+   with socket.socket(socket.AF_UNIX) as sock:
+       sock.connect(sys.argv[1])
+       for vx, yaw, samples in [(0, 0.9, 15), (0.32, 0, 22)]:
+           for i in range(samples + 1):
+               velocity = dict(vx=vx, vy=0, vyaw=yaw) if i < samples else dict(vx=0, vy=0, vyaw=0)
+               request = dict(jsonrpc='2.0', method='robot.move', params=velocity)
+               sock.sendall((json.dumps(request) + '\n').encode())
+               time.sleep(0.1)
+           time.sleep(6)
+   PY
+   ```
+
+5. From the sourced ROS workspace at the repository root, run `python3 scripts/check_sim_plan.py`. It checks live localization and TF, asks Nav2's `ComputePathToPose` for a goal 35 cm to the left of the current heading, and checks the start, goal and path poses against the observed free cells. It sends no drive commands. A pass establishes planning connectivity only. Footprint clearance and execution still need separate checks.
+6. Stop bringup and run `scripts/duck-sim down` with the same simulator environment.
+
 ## Named places and routes
 
 Give each onboard map a distinct `--map-id` and places file. This is a label supplied by the operator. Use a new label and file after replacing or rebuilding the map. `save` captures the current localized planar pose. `route` stores the listed place names in order. `go` and `follow` send goals to the existing Nav2 action servers after checking for fresh localization. Arm the navigation profile before sending a goal.
