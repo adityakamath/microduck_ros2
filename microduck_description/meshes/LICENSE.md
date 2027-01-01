@@ -14,5 +14,5 @@ of this repository does **not** cover them.
 - Upstream terms: [LICENSE-MODELS.md](https://github.com/pollen-robotics/microduck_rl/blob/main/LICENSE-MODELS.md).
 
 The `*_link_pcb*.dae` files are not Pollen meshes. They are generated from `pack.py` in
-[Duck Deck](https://github.com/kamathrobotics/duck_deck) (commit `097b853`). The board outlines are estimates.
+[Duck Deck](https://github.com/kamathrobotics/duck_deck) (commit `5ed84ad`). The board outlines are estimates.
 They use the Apache 2.0 license, as Duck Deck does.
