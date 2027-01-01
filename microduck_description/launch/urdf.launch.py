@@ -35,7 +35,8 @@ def generate_launch_description():
         package='robot_state_publisher',
         executable='robot_state_publisher',
         output='log',
-        parameters=[robot_description],
+        # The default of 20 Hz drops two of every three joint states, which arrive at 50 Hz.
+        parameters=[robot_description, {'publish_frequency': 100.0}],
         name='robot_state_publisher',
         emulate_tty=True,
         arguments=['--ros-args', '--log-level', 'WARN'],
