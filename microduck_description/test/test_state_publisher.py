@@ -14,6 +14,8 @@ RATE = 50.0  # the bridge publishes joint states at this rate
 
 def test_joint_transforms_keep_up_with_the_joint_states():
     os.environ.setdefault('ROS_DOMAIN_ID', '87')
+    # Discovery by multicast does not work on every CI runner.
+    os.environ['ROS_AUTOMATIC_DISCOVERY_RANGE'] = 'LOCALHOST'
     launch = subprocess.Popen(
         ['ros2', 'launch', 'microduck_description', 'urdf.launch.py'], start_new_session=True)
     rclpy.init()
