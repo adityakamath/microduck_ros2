@@ -36,7 +36,7 @@ The URDF models **15 actuated joints** across:
 
 <img alt="microduck" src="https://github.com/user-attachments/assets/65f54334-32c1-42bf-88fe-c11bde0865e9" />
 
-> The colours are the "Cream" colorway of Pollen's [simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator). They are stored in the `.dae` meshes, not in the URDF: RViz draws every mesh of a link in the URDF material of the link's first visual.
+> The colours are the "Cream" colorway of Pollen's [simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator). The neck and thigh boards come from [Duck Deck](https://github.com/kamathrobotics/duck_deck); their outlines are estimates. They are stored in the `.dae` meshes, not in the URDF: RViz draws every mesh of a link in the URDF material of the link's first visual.
 
 | Joint group | Joints |
 |---|---|
@@ -68,4 +68,4 @@ ros2 launch microduck_description urdf.launch.py
 
 The URDF, xacro, and launch files are Apache 2.0, see [LICENSE](LICENSE).
 
-The meshes are Copyright Pollen Robotics and licensed under CC BY-NC-SA 4.0 (**non-commercial use only**), see [meshes/LICENSE.md](meshes/LICENSE.md). Back to the [workspace README](../README.md).
+The robot meshes are Copyright Pollen Robotics and licensed under CC BY-NC-SA 4.0 (**non-commercial use only**), see [meshes/LICENSE.md](meshes/LICENSE.md). Back to the [workspace README](../README.md).

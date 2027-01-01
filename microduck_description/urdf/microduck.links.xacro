@@ -95,6 +95,12 @@
           <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
       </visual>
+      <visual>
+        <origin xyz="0.000000 -0.001244 -0.004000" rpy="0.000000 0.000001 1.570796"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/knee_link_pcb_left.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
+      </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <mass value="0.01"/>
@@ -326,6 +332,12 @@
           <mesh filename="package://microduck_description/meshes/neck.dae" scale="1.0 1.0 1.0"/>
         </geometry>
       </visual>
+      <visual>
+        <origin xyz="-0.001144 -0.000079 0.000000" rpy="0.000000 0.000000 0.000000"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/neck_link_pcb.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
+      </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <mass value="0.01"/>
@@ -423,6 +435,12 @@
         <origin xyz="0.000000 -0.001244 0.012500" rpy="1.570797 -1.570796 0.000000"/>
         <geometry>
           <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
+      </visual>
+      <visual>
+        <origin xyz="0.000000 -0.001244 -0.004000" rpy="0.000000 0.000000 1.570797"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/knee_link_pcb_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
       </visual>
       <inertial>

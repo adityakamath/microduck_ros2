@@ -124,8 +124,9 @@ def _visuals(root, link):
 
 def _colour(filename):
     path = os.path.join(_SHARE, filename.removeprefix('package://microduck_description/'))
-    rgba = ET.parse(path).find('.//{*}diffuse/{*}color').text.split()
-    return ''.join(f'{round(float(c) * 255):02x}' for c in rgba[:3])
+    return ' '.join(
+        ''.join(f'{round(float(c) * 255):02x}' for c in color.text.split()[:3])
+        for color in ET.parse(path).findall('.//{*}diffuse/{*}color'))
 
 
 def test_colours_are_stored_in_the_meshes():
@@ -135,21 +136,24 @@ def test_colours_are_stored_in_the_meshes():
 
 
 def test_parts_have_the_colours_of_the_real_cream_duck():
-    # The "Cream" colourway of Pollen's simulator (app/src/game/variants.js in the Hugging Face
-    # space pollen-robotics/microduck-simulator). Production parts take the slot of their
-    # predecessor; parts it does not list are grey hardware.
+    # The paint table of Duck Deck (view.js), which takes the "Cream" colourway of Pollen's
+    # simulator and adds the link boards that the CAD export leaves out.
     colours = {
         'f2efe8': 'top_head_shell trunk_base left_shell right_shell '
         'upper_leg_left upper_leg_right',
         '9b9892': 'face_part',
         '8b8b90': 'hip_l neck neck_pitch yaw_roll_motion leg_left leg_right power_support '
-        'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right '
-        '22x16x4_bearing__configuration__22x16x4_sealed cable_guide shaft_sleeve flash_lens '
-        'th_6p_l5_8_w5_8_p2_00_ls4_5_tl yaw_bearing_surface',
-        '1d1d1f': 'xl330_pg xl330_mg np_f550_f570_3200mah yaw2roll bearing_f6700 prt0001',
+        'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right bearing_f6700 '
+        '22x16x4_bearing__configuration__22x16x4_sealed shaft_sleeve yaw_bearing_surface',
+        '1d1d1f': 'xl330_pg xl330_mg np_f550_f570_3200mah yaw2roll cable_guide',
+        '080809': 'prt0001',
+        # A black board with silver pads and screws.
+        '121214 c7c7cc': 'neck_link_pcb knee_link_pcb_left knee_link_pcb_right',
         'ff7a2f': 'bottom_head_shell jaw ankle_left ankle_right foot_left foot_right',
         'ffb52e': 'eye soft_mouth_top jaw_soft',
         'ffd23f': 'sole_left__insert_molding sole_right__insert_molding',
+        'ffc10e': 'th_6p_l5_8_w5_8_p2_00_ls4_5_tl',
+        'e8eef2': 'flash_lens',
     }
     expected = {name: colour for colour, names in colours.items() for name in names.split()}
     meshes = {os.path.splitext(os.path.basename(p))[0]: p for p in _mesh_paths(_process_urdf())}
@@ -159,15 +163,16 @@ def test_parts_have_the_colours_of_the_real_cream_duck():
 # The loader fills missing values with a dark ambient and a grey shine, which dulls the colour.
 def test_mesh_colours_are_not_dulled_by_loader_defaults():
     for rel_path in set(_mesh_paths(_process_urdf())):
-        effect = ET.parse(os.path.join(_SHARE, rel_path)).getroot()
-        values = {
-            name: [float(c) for c in effect.find(f'.//{{*}}{name}/{{*}}color').text.split()[:3]]
-            for name in ('ambient', 'diffuse', 'specular', 'emission')
-            if effect.find(f'.//{{*}}{name}') is not None
-        }
-        assert values.get('ambient') == values['diffuse'], rel_path
-        assert values.get('specular') == [0.0, 0.0, 0.0], rel_path
-        assert values.get('emission', [0])[0] > 0, rel_path
+        for effect in ET.parse(os.path.join(_SHARE, rel_path)).findall('.//{*}effect'):
+            values = {
+                name: [float(c)
+                       for c in effect.find(f'.//{{*}}{name}/{{*}}color').text.split()[:3]]
+                for name in ('ambient', 'diffuse', 'specular', 'emission')
+                if effect.find(f'.//{{*}}{name}') is not None
+            }
+            assert values.get('ambient') == values['diffuse'], rel_path
+            assert values.get('specular') == [0.0, 0.0, 0.0], rel_path
+            assert values.get('emission', [0])[0] > 0, rel_path
 
 
 def test_body_and_legs_use_the_production_parts():
@@ -188,3 +193,10 @@ def test_hip_yaw_limits_follow_the_production_model():
     for name, expected in (('left_hip_yaw', (-25, 30)), ('right_hip_yaw', (-30, 25))):
         actual = [math.degrees(float(limits[name].get(k))) for k in ('lower', 'upper')]
         assert actual == pytest.approx(expected, abs=0.01), name
+
+
+def test_link_boards_are_on_the_neck_and_thighs():
+    root = _process_urdf()
+    for link, name in (('neck', 'neck_link_pcb'), ('upper_leg_left', 'knee_link_pcb_left'),
+                       ('upper_leg_right', 'knee_link_pcb_right')):
+        assert name in _visuals(root, link), link

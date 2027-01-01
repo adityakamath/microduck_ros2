@@ -97,6 +97,12 @@
         <mesh filename="../meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
       </geometry>
     </visual>
+    <visual>
+      <origin rpy="0.000000 0.000001 1.570796" xyz="0.000000 -0.001244 -0.004000"/>
+      <geometry>
+        <mesh filename="../meshes/knee_link_pcb_left.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+    </visual>
     <inertial>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <mass value="0.01"/>
@@ -321,6 +327,12 @@
         <mesh filename="../meshes/neck.dae" scale="1.0 1.0 1.0"/>
       </geometry>
     </visual>
+    <visual>
+      <origin rpy="0.000000 0.000000 0.000000" xyz="-0.001144 -0.000079 0.000000"/>
+      <geometry>
+        <mesh filename="../meshes/neck_link_pcb.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+    </visual>
     <inertial>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <mass value="0.01"/>
@@ -415,6 +427,12 @@
       <origin rpy="1.570797 -1.570796 0.000000" xyz="0.000000 -0.001244 0.012500"/>
       <geometry>
         <mesh filename="../meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0.000000 0.000000 1.570797" xyz="0.000000 -0.001244 -0.004000"/>
+      <geometry>
+        <mesh filename="../meshes/knee_link_pcb_right.dae" scale="1.0 1.0 1.0"/>
       </geometry>
     </visual>
     <inertial>
