@@ -15,11 +15,11 @@
 ```
 microduck_description/
 ├── launch/urdf.launch.py        — starts robot_state_publisher
-├── meshes/                      — 38 STL visual meshes
+├── meshes/                      — coloured COLLADA visual meshes
 └── urdf/
     ├── microduck.urdf            — pre-built standalone URDF
     ├── microduck.urdf.xacro      — main entry point
-    ├── microduck.common.xacro   — materials and joint limits
+    ├── microduck.common.xacro   — joint limits
     ├── microduck.links.xacro    — link definitions
     └── microduck.joints.xacro  — joint definitions
 ```
@@ -36,7 +36,7 @@ The URDF models **15 actuated joints** across:
 
 <img alt="microduck" src="https://github.com/user-attachments/assets/65f54334-32c1-42bf-88fe-c11bde0865e9" />
 
-> The materials in this package match the **Cream** colorway (cream shells, orange trim and beak, amber accents). Microduck ships in four colorways: **Cream**, **Graphite**, **Lavender**, and **Sky**.
+> The colours match Pollen's [press photos](https://pollen-robotics.com/microduck/press-kit/) of the **Cream** colorway. They are stored in the `.dae` meshes, not in the URDF: RViz draws every mesh of a link in the URDF material of the link's first visual.
 
 | Joint group | Joints |
 |---|---|
@@ -68,4 +68,4 @@ ros2 launch microduck_description urdf.launch.py
 
 The URDF, xacro, and launch files are Apache 2.0, see [LICENSE](LICENSE).
 
-The STL meshes are Copyright Pollen Robotics and licensed under CC BY-NC-SA 4.0 (**non-commercial use only**), see [meshes/LICENSE.md](meshes/LICENSE.md). Back to the [workspace README](../README.md).
+The meshes are Copyright Pollen Robotics and licensed under CC BY-NC-SA 4.0 (**non-commercial use only**), see [meshes/LICENSE.md](meshes/LICENSE.md). Back to the [workspace README](../README.md).

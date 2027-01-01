@@ -109,3 +109,70 @@ def test_static_urdf_mesh_paths_resolve_on_disk():
     for rel_path in paths:
         assert rel_path.startswith('../meshes/'), f'unexpected mesh path scheme: {rel_path}'
         assert os.path.isfile(os.path.join(urdf_dir, rel_path)), f'missing mesh {rel_path}'
+
+
+# RViz draws every mesh of a link in the URDF material of the link's first visual, so the colours
+# live in the mesh files and the URDF has no materials.
+def _visuals(root, link):
+    return {
+        os.path.splitext(os.path.basename(m.get('filename')))[0]: m.get('filename')
+        for m in root.find(f"link[@name='{link}']").iter('mesh')
+    }
+
+
+def _colour(filename):
+    path = os.path.join(_SHARE, filename.removeprefix('package://microduck_description/'))
+    rgba = ET.parse(path).find('.//{*}diffuse/{*}color').text.split()
+    return ''.join(f'{round(float(c) * 255):02x}' for c in rgba[:3])
+
+
+def test_colours_are_stored_in_the_meshes():
+    root = _process_urdf()
+    assert not list(root.iter('material')), 'RViz would repaint whole links with one material'
+    assert all(path.endswith('.dae') for path in _mesh_paths(root))
+
+
+def test_parts_have_the_colours_of_the_real_cream_duck():
+    # From Pollen's press photos of the Cream colorway; the CAD export's colours differ.
+    colours = {
+        'f1ebdd': 'top_head_shell left_shell right_shell upper_leg_left upper_leg_right',
+        'a6a6a8': 'face_part hip_l neck neck_pitch yaw_roll_motion leg_left leg_right '
+        'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right shaft_sleeve '
+        '22x16x4_bearing__configuration__22x16x4_sealed bearing_f6700',
+        '222224': 'xl330_pg xl330_mg trunk_base np_f550_f570_3200mah yaw2roll yaw_bearing_surface '
+        'cable_guide power_support prt0001 th_6p_l5_8_w5_8_p2_00_ls4_5_tl',
+        'ee6a1c': 'bottom_head_shell jaw ankle_left ankle_right foot_left foot_right',
+        'ffbe1e': 'eye soft_mouth_top jaw_soft '
+        'sole_left__insert_molding sole_right__insert_molding',
+        'e8eef2': 'flash_lens',
+    }
+    expected = {name: colour for colour, names in colours.items() for name in names.split()}
+    meshes = {os.path.splitext(os.path.basename(p))[0]: p for p in _mesh_paths(_process_urdf())}
+    assert {name: _colour(path) for name, path in meshes.items()} == expected
+
+
+# The loader fills missing values with a dark ambient and a grey shine, which dulls the colour.
+def test_mesh_colours_are_not_dulled_by_loader_defaults():
+    for rel_path in set(_mesh_paths(_process_urdf())):
+        effect = ET.parse(os.path.join(_SHARE, rel_path)).getroot()
+        values = {
+            name: [float(c) for c in effect.find(f'.//{{*}}{name}/{{*}}color').text.split()[:3]]
+            for name in ('ambient', 'diffuse', 'specular', 'emission')
+            if effect.find(f'.//{{*}}{name}') is not None
+        }
+        assert values.get('ambient') == values['diffuse'], rel_path
+        assert values.get('specular') == [0.0, 0.0, 0.0], rel_path
+        assert values.get('emission', [0])[0] > 0, rel_path
+
+
+def test_body_and_legs_use_the_production_parts():
+    root = _process_urdf()
+    expected = {
+        'trunk_base': {'trunk_base', 'left_shell', 'right_shell', 'np_f550_f570_3200mah'},
+        'upper_leg_left': {'upper_leg_left', 'upper_leg_rigidity_plate_left', 'xl330_mg'},
+        'upper_leg_right': {'upper_leg_right', 'upper_leg_rigidity_plate_right', 'xl330_mg'},
+        'leg_left': {'leg_left', 'xl330_pg'},
+        'ankle_right': {'ankle_right', 'foot_right', 'sole_right__insert_molding'},
+    }
+    for link, parts in expected.items():
+        assert parts <= set(_visuals(root, link)), link

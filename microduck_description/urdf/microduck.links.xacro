@@ -6,32 +6,28 @@
     <!-- ankle_left -->
     <link name="ankle_left">
       <visual>
-        <origin xyz="-0.022 0.00622291 -0.0647" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.023244 0.006223 -0.064100" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/sole_left.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/bearing_f6700.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_yellow"/>
       </visual>
       <visual>
-        <origin xyz="-0.022 0.00622291 -0.0647" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.023244 0.006223 -0.064100" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/foot_left.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/ankle_left.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 -0.0322" rpy="0.000000 0.000000 3.141593"/>
+        <origin xyz="-0.023244 0.006223 -0.064100" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration_default.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/foot_left.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="-0.022 0.00622291 -0.0647" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.023244 0.006223 -0.064100" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/ankle_left.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/sole_left__insert_molding.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -43,18 +39,16 @@
     <!-- leg_left -->
     <link name="leg_left">
       <visual>
-        <origin xyz="-0.022 0.0357771 0.0385" rpy="1.570796 1.570796 0.000000"/>
+        <origin xyz="-0.023244 0.035777 0.038000" rpy="1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/leg.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/leg_left.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.042 -0.0115" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.001244 0.042000 -0.012000" rpy="-1.570797 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -66,39 +60,40 @@
     <!-- upper_leg_left -->
     <link name="upper_leg_left">
       <visual>
-        <origin xyz="-0.0 -0.0 -0.0425" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.022000 0.034533 0.012500" rpy="-3.141593 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/upper_leg_left.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.022 0.0357771 0.0125" rpy="-3.141593 -1.570796 0.000000"/>
+        <origin xyz="0.000000 -0.001244 -0.042500" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/upper_leg_rigidity_plate_left.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.0 -0.0 -0.0425" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.022000 0.034533 0.000000" rpy="3.141592 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/upper_leg_rigidity_plate.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.022 0.0357771 -0.004" rpy="0.000000 0.000000 3.141593"/>
+        <origin xyz="0.000000 -0.001244 -0.042300" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/upper_leg_left.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 -0.0 0.0125" rpy="1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.000000 -0.001244 0.012500" rpy="1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
+      </visual>
+      <visual>
+        <origin xyz="0.000000 -0.001244 0.000000" rpy="3.141592 -0.000001 -1.570796"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -110,18 +105,10 @@
     <!-- hip_left -->
     <link name="hip_left">
       <visual>
-        <origin xyz="0.021 0.0 -0.0185" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.017500 0.000000 -0.017256" rpy="-1.570796 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/hip_l.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
-      </visual>
-      <visual>
-        <origin xyz="-0.0175 0.0 -0.0185" rpy="-1.570796 0.000000 0.000000"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/hip_l.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -133,32 +120,22 @@
     <!-- yaw2roll_left -->
     <link name="yaw2roll_left">
       <visual>
-        <origin xyz="-0.0175 -0.002 0.0125" rpy="3.141593 0.000000 0.000000"/>
+        <origin xyz="-0.017500 -0.000856 0.012500" rpy="-3.141592 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/yaw2roll.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/yaw2roll.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0 0.0125" rpy="-3.141593 0.000000 -1.570796"/>
+        <origin xyz="0.000000 0.001244 0.012500" rpy="3.141593 0.000000 -1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0165 0.0125" rpy="1.570796 1.570796 0.000000"/>
+        <origin xyz="0.000000 0.017744 0.012500" rpy="1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
-      </visual>
-      <visual>
-        <origin xyz="-0.0175 -0.002 0.0125" rpy="-3.141593 0.000000 0.000000"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/bearing_roll.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -170,102 +147,76 @@
     <!-- jaw_soft -->
     <link name="jaw_soft">
       <visual>
-        <origin xyz="0.0155 -9.13778e-05 -0.05548" rpy="-1.570796 0.000000 -1.570796"/>
+        <origin xyz="0.000201 -0.000100 -0.033051" rpy="-3.141593 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/lens.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_lens"/>
       </visual>
       <visual>
-        <origin xyz="-0.0045 -9.13778e-05 -0.0178" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="0.000302 -0.000100 0.013143" rpy="-1.570757 -1.562070 -0.000041"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/face_part.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.003 0.0255 -0.018" rpy="0.000000 0.000000 -1.570796"/>
+        <origin xyz="0.015801 -0.000100 -0.064651" rpy="0.000000 0.000000 -1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/prt0001.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.0045 0.0 -0.018" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="0.003401 0.025500 -0.019051" rpy="0.000000 0.000000 -1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/motor_support.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0045 -0.0 -0.018" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.004200 -0.000100 -0.019202" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/top_head_shell.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/soft_mouth_top.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 0.0145" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.004399 -0.000100 -0.019051" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/face_part.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.0032 -0.04 -0.018" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="-0.004399 -0.000100 -0.019051" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration_default.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/eye.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="0.02694 0.0289936 -0.0519" rpy="0.000000 0.000000 -1.570796"/>
+        <origin xyz="0.000201 -0.000100 0.000949" rpy="-3.141593 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/elec_rpi_robot_hat_pcb.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_pcb"/>
       </visual>
       <visual>
-        <origin xyz="-0.00420071 1.7776e-08 -0.0180814" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.004199 -0.000100 -0.019051" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/soft_mouth_top.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/top_head_shell.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_yellow"/>
       </visual>
       <visual>
-        <origin xyz="-0.0045 -9.13778e-05 -0.0178" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.003022 -0.005300 -0.041051" rpy="1.570796 0.000000 -1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/noenoeil.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/bearing_f6700.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_yellow"/>
       </visual>
       <visual>
-        <origin xyz="-0.0043 -0.0 -0.018" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="0.022801 -0.024100 -0.076751" rpy="-1.570797 0.000000 3.141592"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/bottom_head_shell.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/flash_lens.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <visual>
-        <origin xyz="0.0155 -9.13778e-05 -0.05558" rpy="-1.570796 0.000000 -1.570796"/>
+        <origin xyz="-0.004299 -0.000100 -0.019051" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/m12_lens_holder.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/bottom_head_shell.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
-      </visual>
-      <visual>
-        <origin xyz="0.015435 -1.13778e-05 -0.06001" rpy="-1.570796 0.000000 1.570796"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/pcb__raspberry_pi_zero_2_w.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_pcb"/>
-      </visual>
-      <visual>
-        <origin xyz="0.01 -0.016786 0.0260226" rpy="1.570796 0.000000 1.570796"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/speaker.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -277,18 +228,16 @@
     <!-- jaw link (15th actuated joint) -->
     <link name="jaw">
       <visual>
-        <origin xyz="-0.0045 0.0 0.002" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.004196 -0.000100 0.001249" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/jaw.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/jaw_soft.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <visual>
-        <origin xyz="-0.0046 0.0 0.002" rpy="1.570796 0.000000 1.570796"/>
+        <origin xyz="-0.004099 -0.000100 0.000949" rpy="1.570796 0.000000 1.570795"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/jaw_soft.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/jaw.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_yellow"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -300,32 +249,28 @@
     <!-- yaw_roll_motion -->
     <link name="yaw_roll_motion">
       <visual>
-        <origin xyz="0.0 0.0 0.01" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="0.001151 -0.000100 0.010201" rpy="0.000000 -0.000001 1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/yaw_roll_motion.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/yaw_roll_motion.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 0.0145" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.001151 -0.000100 0.014701" rpy="-1.570796 -1.570795 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.016 0.0 0.0145" rpy="-0.000000 -1.570796 0.000000"/>
+        <origin xyz="0.001151 -0.000100 0.010201" rpy="0.000000 -0.000001 1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/yaw_bearing_surface.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="0.018 0.0 0.0145" rpy="-0.000000 -1.570796 0.000000"/>
+        <origin xyz="0.001151 -0.000100 -0.001799" rpy="0.000000 -0.000001 1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -337,18 +282,16 @@
     <!-- neck_pitch -->
     <link name="neck_pitch">
       <visual>
-        <origin xyz="-0.0 0.0287931 -0.0145" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.048849 0.022101 -0.014600" rpy="0.000000 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/neck_pitch.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/shaft_sleeve.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0207931 -0.0145" rpy="1.570796 0.000000 0.000000"/>
+        <origin xyz="-0.001151 0.028894 -0.014600" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/neck_pitch.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -360,32 +303,28 @@
     <!-- neck -->
     <link name="neck">
       <visual>
-        <origin xyz="0.022 0.05 0.028" rpy="1.570796 1.570796 0.000000"/>
+        <origin xyz="-0.001144 -0.000078 0.014500" rpy="-1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/neck.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 0.0145" rpy="-1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.020848 0.050012 0.010000" rpy="1.570796 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/cable_guide.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.0 -0.05 0.0145" rpy="1.570796 -1.570796 0.000000"/>
+        <origin xyz="-0.001151 -0.050101 0.014500" rpy="1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.022 0.05 0.003" rpy="1.570796 1.570796 0.000000"/>
+        <origin xyz="0.020849 0.049899 0.003000" rpy="1.570796 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/neck.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/neck.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -397,32 +336,28 @@
     <!-- ankle_right -->
     <link name="ankle_right">
       <visual>
-        <origin xyz="0.022 0.00622291 -0.0647" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="0.023244 0.006223 -0.064100" rpy="-1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/ankle_right.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/sole_right__insert_molding.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <visual>
-        <origin xyz="0.022 0.00622291 -0.0647" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="0.023244 0.006223 -0.064100" rpy="-1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/sole_right.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/ankle_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_yellow"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0 -0.0292" rpy="3.141593 0.000000 0.000000"/>
+        <origin xyz="0.023244 0.006223 -0.064100" rpy="-1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration_default.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/foot_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="0.022 0.00622291 -0.0647" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="0.023244 -0.006223 -0.064100" rpy="1.570797 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/foot_right.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/bearing_f6700.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_orange"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -434,18 +369,16 @@
     <!-- leg_right -->
     <link name="leg_right">
       <visual>
-        <origin xyz="-0.042 0.0 -0.0115" rpy="-0.000000 -1.570796 0.000000"/>
+        <origin xyz="-0.042000 0.001244 -0.012000" rpy="-0.000001 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.0357771 -0.022 0.0385" rpy="0.000000 1.570796 0.000000"/>
+        <origin xyz="-0.035777 0.023244 0.038000" rpy="3.141592 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/leg.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/leg_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -457,39 +390,40 @@
     <!-- upper_leg_right -->
     <link name="upper_leg_right">
       <visual>
-        <origin xyz="-0.022 0.0357771 0.0125" rpy="-0.000000 -1.570796 0.000000"/>
+        <origin xyz="0.000000 -0.001244 -0.042500" rpy="-1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/upper_leg_rigidity_plate_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.022 0.0357771 0.0" rpy="3.141593 0.000000 0.000000"/>
+        <origin xyz="0.000000 -0.001244 -0.042300" rpy="-1.570797 1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/upper_leg_right.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 0.0435" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="-0.022000 0.034533 -0.004000" rpy="0.000000 0.000000 -3.141592"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/upper_leg_rigidity_plate.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0 -0.0425" rpy="-1.570796 1.570796 0.000000"/>
+        <origin xyz="-0.022000 0.034533 0.012500" rpy="0.000001 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/upper_leg_right.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.0 0.0 0.0125" rpy="1.570796 -1.570796 0.000000"/>
+        <origin xyz="0.000000 -0.001244 -0.004000" rpy="0.000000 0.000000 -1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
+      </visual>
+      <visual>
+        <origin xyz="0.000000 -0.001244 0.012500" rpy="1.570797 -1.570796 0.000000"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/xl330_mg.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -501,18 +435,10 @@
     <!-- hip_right -->
     <link name="hip_right">
       <visual>
-        <origin xyz="-0.0175 0.0 -0.0185" rpy="-1.570796 0.000000 0.000000"/>
+        <origin xyz="-0.017500 0.000000 -0.017256" rpy="-1.570796 -0.000001 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/hip_l.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/hip_l.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
-      </visual>
-      <visual>
-        <origin xyz="0.025 0.0 -0.0185" rpy="1.570796 0.000000 -1.570796"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -524,32 +450,22 @@
     <!-- yaw2roll_right -->
     <link name="yaw2roll_right">
       <visual>
-        <origin xyz="-0.0175 -0.002 0.0125" rpy="3.141593 0.000000 0.000000"/>
+        <origin xyz="0.000000 0.001244 0.012500" rpy="-3.141593 0.000000 -1.570797"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/yaw2roll.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0 0.0 0.0125" rpy="-3.141593 0.000000 -1.570796"/>
+        <origin xyz="0.000000 0.017744 0.012500" rpy="1.570796 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="-0.0175 -0.002 0.0125" rpy="-3.141593 0.000000 0.000000"/>
+        <origin xyz="-0.017500 -0.000856 0.012500" rpy="3.141592 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/bearing_roll.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/yaw2roll.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
-      </visual>
-      <visual>
-        <origin xyz="-0.0 0.0165 0.0125" rpy="1.570796 1.570796 0.000000"/>
-        <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
-        </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -561,74 +477,70 @@
     <!-- trunk_base -->
     <link name="trunk_base">
       <visual>
-        <origin xyz="0.006 0.0175 -0.005" rpy="0.000000 0.000000 0.000000"/>
+        <origin xyz="-0.034825 0.000000 -0.007529" rpy="3.124139 0.000000 -1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/np_f550_f570_3200mah.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
       </visual>
       <visual>
-        <origin xyz="0.004 -0.0005 -0.0175" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="0.005144 0.000000 -0.017500" rpy="0.000000 0.000000 1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/right_shell.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/right_shell.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.0042 -0.0 -0.0175215" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="0.007144 -0.017500 -0.005000" rpy="0.000000 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/banana_pcb_locker.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="0.004 -0.0 -0.0175" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="0.007144 0.017500 0.011500" rpy="-3.141593 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/trunk_base.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.006 0.0175 0.0115" rpy="3.141593 -1.570796 0.000000"/>
+        <origin xyz="0.005144 0.000000 -0.017500" rpy="0.000000 0.000000 1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/left_shell.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.004 -0.0 -0.0175215" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="-0.022856 0.000000 0.054500" rpy="1.570796 0.000000 1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/power_support.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/shaft_sleeve.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_grey"/>
       </visual>
       <visual>
-        <origin xyz="-0.0359693 0.0 -0.00385049" rpy="3.124139 0.000000 -1.570796"/>
+        <origin xyz="0.005144 0.000000 -0.017500" rpy="0.000000 0.000000 1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/np_f970.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/trunk_base.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_battery"/>
       </visual>
       <visual>
-        <origin xyz="0.006 -0.0175 0.0115" rpy="3.141593 -1.570796 0.000000"/>
+        <origin xyz="0.007144 -0.017500 0.011500" rpy="-3.141593 -1.570796 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/xl330.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/xl330_pg.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_motor"/>
       </visual>
       <visual>
-        <origin xyz="0.004 -0.0 -0.0175785" rpy="0.000000 0.000000 1.570796"/>
+        <origin xyz="0.005144 0.000000 -0.017500" rpy="0.000000 0.000000 1.570796"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/left_shell.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/power_support.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_cream"/>
       </visual>
       <visual>
-        <origin xyz="0.006 -0.0175 -0.005" rpy="0.000000 0.000000 0.000000"/>
+        <origin xyz="-0.031856 0.022500 0.034700" rpy="0.000000 0.000000 0.000000"/>
         <geometry>
-          <mesh filename="package://microduck_description/meshes/seeed_bearing__configuration__22x16x4.stl" scale="1.0 1.0 1.0"/>
+          <mesh filename="package://microduck_description/meshes/th_6p_l5_8_w5_8_p2_00_ls4_5_tl.dae" scale="1.0 1.0 1.0"/>
         </geometry>
-        <material name="microduck_bearing"/>
+      </visual>
+      <visual>
+        <origin xyz="0.007144 0.017500 -0.005000" rpy="0.000000 0.000000 0.000000"/>
+        <geometry>
+          <mesh filename="package://microduck_description/meshes/22x16x4_bearing__configuration__22x16x4_sealed.dae" scale="1.0 1.0 1.0"/>
+        </geometry>
       </visual>
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
