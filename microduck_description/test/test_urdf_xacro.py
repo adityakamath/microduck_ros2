@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Smoke tests for microduck_description's URDF xacro (mirrors pt_description in pantilt_ros2)."""
 
+import math
 import os
 import subprocess
 import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_directory
+import pytest
 
 _SHARE = get_package_share_directory('microduck_description')
 _XACRO_FILE = os.path.join(_SHARE, 'urdf', 'microduck.urdf.xacro')
@@ -133,18 +135,21 @@ def test_colours_are_stored_in_the_meshes():
 
 
 def test_parts_have_the_colours_of_the_real_cream_duck():
-    # From Pollen's press photos of the Cream colorway; the CAD export's colours differ.
+    # The "Cream" colourway of Pollen's simulator (app/src/game/variants.js in the Hugging Face
+    # space pollen-robotics/microduck-simulator). Production parts take the slot of their
+    # predecessor; parts it does not list are grey hardware.
     colours = {
-        'f1ebdd': 'top_head_shell left_shell right_shell upper_leg_left upper_leg_right',
-        'a6a6a8': 'face_part hip_l neck neck_pitch yaw_roll_motion leg_left leg_right '
-        'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right shaft_sleeve '
-        '22x16x4_bearing__configuration__22x16x4_sealed bearing_f6700',
-        '222224': 'xl330_pg xl330_mg trunk_base np_f550_f570_3200mah yaw2roll yaw_bearing_surface '
-        'cable_guide power_support prt0001 th_6p_l5_8_w5_8_p2_00_ls4_5_tl',
-        'ee6a1c': 'bottom_head_shell jaw ankle_left ankle_right foot_left foot_right',
-        'ffbe1e': 'eye soft_mouth_top jaw_soft '
-        'sole_left__insert_molding sole_right__insert_molding',
-        'e8eef2': 'flash_lens',
+        'f2efe8': 'top_head_shell trunk_base left_shell right_shell '
+        'upper_leg_left upper_leg_right',
+        '9b9892': 'face_part',
+        '8b8b90': 'hip_l neck neck_pitch yaw_roll_motion leg_left leg_right power_support '
+        'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right '
+        '22x16x4_bearing__configuration__22x16x4_sealed cable_guide shaft_sleeve flash_lens '
+        'th_6p_l5_8_w5_8_p2_00_ls4_5_tl yaw_bearing_surface',
+        '1d1d1f': 'xl330_pg xl330_mg np_f550_f570_3200mah yaw2roll bearing_f6700 prt0001',
+        'ff7a2f': 'bottom_head_shell jaw ankle_left ankle_right foot_left foot_right',
+        'ffb52e': 'eye soft_mouth_top jaw_soft',
+        'ffd23f': 'sole_left__insert_molding sole_right__insert_molding',
     }
     expected = {name: colour for colour, names in colours.items() for name in names.split()}
     meshes = {os.path.splitext(os.path.basename(p))[0]: p for p in _mesh_paths(_process_urdf())}
@@ -176,3 +181,10 @@ def test_body_and_legs_use_the_production_parts():
     }
     for link, parts in expected.items():
         assert parts <= set(_visuals(root, link)), link
+
+
+def test_hip_yaw_limits_follow_the_production_model():
+    limits = {j.get('name'): j.find('limit') for j in _process_urdf().findall('joint')}
+    for name, expected in (('left_hip_yaw', (-25, 30)), ('right_hip_yaw', (-30, 25))):
+        actual = [math.degrees(float(limits[name].get(k))) for k in ('lower', 'upper')]
+        assert actual == pytest.approx(expected, abs=0.01), name

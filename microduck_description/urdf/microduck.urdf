@@ -651,7 +651,7 @@
     <child link="yaw2roll_right"/>
     <origin rpy="3.141593 0.000000 1.570796" xyz="0.006 -0.0175 -0.005"/>
     <axis xyz="0.0 0.0 1.0"/>
-    <limit effort="1.0" lower="-0.4363323129985824" upper="0.5235987755982988" velocity="10.0"/>
+    <limit effort="1.0" lower="-0.5235987755982988" upper="0.4363323129985824" velocity="10.0"/>
     <dynamics damping="0.053" friction="0.0048"/>
   </joint>
   <joint name="jaw" type="revolute">

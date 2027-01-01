@@ -14,8 +14,8 @@
   <xacro:property name="left_knee_upper" value="1.5707963267948966"/>
   <xacro:property name="left_ankle_lower" value="-1.5707963267948912"/>
   <xacro:property name="left_ankle_upper" value="1.5707963267949019"/>
-  <xacro:property name="right_hip_yaw_lower" value="-0.4363323129985824"/>
-  <xacro:property name="right_hip_yaw_upper" value="0.5235987755982988"/>
+  <xacro:property name="right_hip_yaw_lower" value="-0.5235987755982988"/>
+  <xacro:property name="right_hip_yaw_upper" value="0.4363323129985824"/>
   <xacro:property name="right_hip_roll_lower" value="-0.3839724354387525"/>
   <xacro:property name="right_hip_roll_upper" value="0.3839724354387525"/>
   <xacro:property name="right_hip_pitch_lower" value="-1.5707963267949268"/>

@@ -36,7 +36,7 @@ The URDF models **15 actuated joints** across:
 
 <img alt="microduck" src="https://github.com/user-attachments/assets/65f54334-32c1-42bf-88fe-c11bde0865e9" />
 
-> The colours match Pollen's [press photos](https://pollen-robotics.com/microduck/press-kit/) of the **Cream** colorway. They are stored in the `.dae` meshes, not in the URDF: RViz draws every mesh of a link in the URDF material of the link's first visual.
+> The colours are the "Cream" colorway of Pollen's [simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator). They are stored in the `.dae` meshes, not in the URDF: RViz draws every mesh of a link in the URDF material of the link's first visual.
 
 | Joint group | Joints |
 |---|---|
