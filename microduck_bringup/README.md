@@ -42,7 +42,7 @@ ros2 run microduck_bringup check --profile observe
 ros2 run microduck_bringup check --profile navigation --wait 8
 ```
 
-Record into a new directory and press Ctrl+C when finished. Replay uses simulated time and defaults to ROS domain 74. Choose an unused `replay_domain` if that domain is in use. Both profiles use the same allowlist of telemetry and TF, including requested and applied velocity for inspection. The replay profile starts a bag player and optional RViz.
+Record into a new directory and press Ctrl+C when finished. Replay uses simulated time and defaults to ROS domain 74. Choose an unused `replay_domain` if that domain is in use. Both profiles use the same allowlist of telemetry and TF, including requested and applied velocity for inspection. Raw camera images make bags large: a simulator session took about 16 MiB per second. The replay profile starts a bag player and optional RViz.
 
 ```sh
 ros2 launch microduck_bringup record.launch.py output:=duck-session

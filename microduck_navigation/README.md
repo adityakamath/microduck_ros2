@@ -53,7 +53,7 @@ With the simulator and navigation bringup running and the duck mapped, run `pyth
 
 Findings from 2026-12-31 (apartment scene, one duck):
 
-- Turns from a stand are unreliable in the simulated gait, also without ROS. In four tries each of 4 s, `+0.9` rad/s started 0 turns, `-0.9` 2, `+1.0` 2 and `-1.0` 4. Goals that need a turn on the spot can therefore fail with "Failed to make progress".
+- Turns on the spot often do not start from a stand. The cause is a dead zone of the walking policy (`velstand`, set `seed-v12`), not ROS or the bridge. It also appears with the simulator's body and the policy alone, and with the motor model used in training. With the simulator's servos, `+0.9` rad/s started 0 of 10 turns and `-0.9` 10 of 10. With the training motor model, neither started more than 2 of 10. Once the duck steps (0.15 m/s forward), `+0.9` and `-0.9` started 10 of 10. More sensor noise also helps, so a real duck can differ. Nav2 turns on the spot, so such goals can fail with "Failed to make progress".
 - One "collision ahead" stop was a real object: the ToF saw it 0.4 m ahead, beside the goal.
 
 ## Named places and routes

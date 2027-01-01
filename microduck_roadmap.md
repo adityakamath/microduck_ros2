@@ -20,11 +20,11 @@ Current priority is reliable navigation in the external MuJoCo simulator through
 ## Next simulation work, in order
 
 - [x] Add a [goal runner](microduck_navigation/README.md#goal-runs-in-external-mujoco) for the external simulator. It keeps parameters, results, timelines, costmaps and ToF points for each goal.
-- [x] Diagnose the goal failures. "Collision ahead" was a real object beside the goal. "Failed to make progress" comes from the simulated gait, which often does not start a turn from a stand at the robot's 0.9 rad/s. One of six goals succeeded.
-- [ ] Decide how to get reliable turns in the simulator without changing the robot's values: a newer walking policy, a fix in the simulator, or a simulator-only turn speed. Measure turning on a real duck when one is available.
+- [x] Diagnose the goal failures. "Collision ahead" was a real object beside the goal. "Failed to make progress" comes from a [dead zone of the walking policy](microduck_navigation/README.md#goal-runs-in-external-mujoco): from a stand it often does not start a turn at the robot's 0.9 rad/s. One of six goals succeeded.
+- [ ] Get reliable turns without changing the robot's speeds. Options: retrain the policy upstream, or turn while walking slowly (the robot's autonomy does this near a wall behind it). Measure turning from a stand on a real duck first when one is available.
 - [ ] Verify clear-path travel, blocked forward travel, and turning at an obstacle after turns are reliable.
 - [ ] Add deliberate Steam Deck takeover during navigation. Cancel the Nav2 goal and switch velocity ownership to teleop. Exercise simultaneous inputs, stale Joy, release-to-stop, and the requirement for a new goal to resume navigation.
-- [ ] Review a recorded simulator session in RViz. Confirm the robot model, camera, map, and static TF render correctly during isolated replay.
+- [x] Review a recorded simulator session in RViz. Confirm the robot model, camera, map, and static TF render correctly during isolated replay. A replayed simulator session passed a data check (all 17 links, map, camera, ToF, no command topics). The visual check found wrong mesh colours; the meshes now carry the colours of the real Cream duck and passed the check.
 
 ## Further work testable in simulation
 
