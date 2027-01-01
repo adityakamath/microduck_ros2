@@ -145,8 +145,9 @@ def test_parts_have_the_colours_of_the_real_cream_duck():
         '8b8b90': 'hip_l neck neck_pitch yaw_roll_motion leg_left leg_right power_support '
         'upper_leg_rigidity_plate_left upper_leg_rigidity_plate_right bearing_f6700 '
         '22x16x4_bearing__configuration__22x16x4_sealed shaft_sleeve yaw_bearing_surface',
-        '1d1d1f': 'xl330_pg xl330_mg np_f550_f570_3200mah yaw2roll cable_guide '
-        'neck_link_pcb knee_link_pcb_left knee_link_pcb_right',
+        '1d1d1f': 'xl330_pg xl330_mg np_f550_f570_3200mah yaw2roll cable_guide',
+        # Lighter than the motors, so that the boards stand out from them.
+        '3a3a42': 'neck_link_pcb knee_link_pcb_left knee_link_pcb_right',
         '080809': 'prt0001',
         'ff7a2f': 'bottom_head_shell jaw ankle_left ankle_right foot_left foot_right',
         'ffb52e': 'eye soft_mouth_top jaw_soft',
