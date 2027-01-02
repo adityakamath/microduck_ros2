@@ -93,6 +93,17 @@ for element in webrtcsrc webrtcbin nicesrc rtphdrextntp64 avdec_h264 opusdec; do
 done
 ```
 
+## Middleware
+
+The ROS nodes use [Zenoh](https://github.com/ros2/rmw_zenoh) (`rmw_zenoh_cpp`). Set it in each terminal, then start one Zenoh router before the other ROS commands. Nodes find each other through the router.
+
+```sh
+export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+ros2 run rmw_zenoh_cpp rmw_zenohd
+```
+
+In the pixi workspace the variable is already set, and `pixi run router` starts the router. One router per computer is enough: if one already runs, use it.
+
 ## Run
 
 Set the robot's LAN address. The first command only observes: it does not move the robot.
@@ -108,7 +119,7 @@ ros2 run microduck_bringup check --profile observe
 
 CI runs `ruff`, then the `ament` linters, the build and the unit tests on ROS 2 Lyrical, on Linux (apt) and on macOS ([pixi](pixi.toml)). The macOS job also runs the smoke checks.
 
-On macOS, the repository is also a standalone pixi workspace. No ROS installation is necessary.
+On macOS, the repository is also a standalone pixi workspace. No ROS installation is necessary. Use pixi 0.87 or newer. The tests and smoke checks start their own router.
 
 ```sh
 pixi run build

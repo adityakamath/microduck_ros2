@@ -1,6 +1,7 @@
 """Run the Microduck stack against a local synthetic WebRTC robot."""
 
 import argparse
+import atexit
 import json
 import math
 import os
@@ -555,6 +556,20 @@ def check_domain(domain):
         probe.destroy_node()
 
 
+def start_router():
+    """Start a private Zenoh router, so that a router of yours stays out of the check."""
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    endpoint = f'["tcp/localhost:{port}"]'
+    router = subprocess.Popen(
+        ['ros2', 'run', 'rmw_zenoh_cpp', 'rmw_zenohd'], start_new_session=True,
+        env={**os.environ, 'ZENOH_CONFIG_OVERRIDE': f'listen/endpoints={endpoint}'},
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    os.environ['ZENOH_CONFIG_OVERRIDE'] = f'connect/endpoints={endpoint}'
+    return router
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -576,6 +591,8 @@ def main():
     os.environ['ROS_DOMAIN_ID'] = str(args.domain)
     os.environ['ROS_AUTOMATIC_DISCOVERY_RANGE'] = 'LOCALHOST'
     os.environ.pop('ROS_STATIC_PEERS', None)
+    router = start_router()
+    atexit.register(os.killpg, router.pid, signal.SIGINT)
     Gst.init(None)
     missing = [
         element

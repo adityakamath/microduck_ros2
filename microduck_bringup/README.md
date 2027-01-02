@@ -31,7 +31,7 @@ The launch connects to `ws://127.0.0.1:8443` by default. Override `signaller:=ws
 
 Run `ros2 run microduck_bringup check --profile observe` in another terminal using the same ROS domain. For teleop, select `mode:=teleop` and arm using the usual control flow. The upstream `duck-sim up` command supplies ToF and odometry. Running Nav2 also requires a map and live localization from the external daemons. Run `scripts/duck-sim down` from the `microduck` checkout to stop a simulator you started with that script. If the simulator is up but the bridge cannot connect, check `duck-a-media.log` in the simulator state directory for errors starting the WebRTC endpoint.
 
-On the tested macOS ROS environment, raw images arrived intermittently with Fast DDS. Setting `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` in both ROS terminals gave a fresh camera stream in the readiness check.
+Use Zenoh, as described in the [workspace README](../README.md#middleware). On the tested macOS ROS environment, raw images arrived only intermittently with Fast DDS.
 
 ## Readiness, recording, and offline replay
 

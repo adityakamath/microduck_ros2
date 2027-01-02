@@ -8,9 +8,11 @@ platforms = ["osx-arm64"]
 macos = "14.0"  # robostack-lyrical builds need it
 
 [activation.env]
-RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
+RMW_IMPLEMENTATION = "rmw_zenoh_cpp"
 
 [tasks]
+# Start this once, in its own terminal, before the other ROS commands.
+router = "ros2 run rmw_zenoh_cpp rmw_zenohd"
 build = "colcon build --base-paths . --symlink-install --event-handlers console_cohesion+"
 lint = "ament_flake8 microduck_*/ scripts && ament_pep257 microduck_*/ scripts && ament_lint_cmake microduck_*/CMakeLists.txt"
 test = "bash -c '. install/setup.bash && colcon test --base-paths . --event-handlers console_cohesion+ && colcon test-result --verbose'"
@@ -71,7 +73,7 @@ ros-lyrical-nav2-planner = "*"
 ros-lyrical-nav2-regulated-pure-pursuit-controller = "*"
 ros-lyrical-nav2-waypoint-follower = "*"
 ros-lyrical-nav2-behaviors = "*"
-ros-lyrical-rmw-cyclonedds-cpp = "*"
+ros-lyrical-rmw-zenoh-cpp = "*"
 
 # conda-forge has no rswebrtc or libnice: the official GStreamer wheels provide them.
 [pypi-dependencies]
