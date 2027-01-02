@@ -448,7 +448,8 @@ def run(mode, log):
                 start_yaw = yaw
                 while time.monotonic() - started < 9.0:
                     tick()
-                    assert not result.done(), 'Navigation aborted while making angular progress'
+                    assert not result.done(), (
+                        f'Navigation ended while the robot was turning: {result.result()}')
                     assert math.hypot(x, y) < 0.08, 'Expected an in-place turn'
                 assert abs(math.remainder(yaw - start_yaw, math.tau)) > 0.5
                 print('PASS: turning without translation stays active beyond 8 s', flush=True)
@@ -618,8 +619,15 @@ def main():
         rclpy.init()
         try:
             check_domain(args.domain)
-            with log_path.open('w') as log:
-                run(mode, log)
+            try:
+                with log_path.open('w') as log:
+                    run(mode, log)
+            except AssertionError:
+                # CI shows only this output, so say what the bringup reported.
+                lines = log_path.read_text(errors='replace').splitlines()
+                problems = [line for line in lines if '[WARN]' in line or '[ERROR]' in line]
+                print('\n'.join(problems[-30:]), flush=True)
+                raise
         finally:
             rclpy.try_shutdown()
 
