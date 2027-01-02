@@ -116,6 +116,9 @@ collision_monitor:
     cmd_vel_in_topic: cmd_vel/nav_unfiltered
     cmd_vel_out_topic: cmd_vel/navigation
     source_timeout: 0.4
+    # With correction, each command waits for newer odometry. On a busy computer the commands
+    # then arrive too old for the motion gate. Uncorrected ToF points are off by about 2 cm.
+    base_shift_correction: false
     transform_tolerance: 0.2
     polygons: [FrontStop]
     FrontStop:

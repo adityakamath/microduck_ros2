@@ -446,10 +446,25 @@ def run(mode, log):
                 )
                 started = time.monotonic()
                 start_yaw = yaw
+                ticks = [started]
+
+                def turn_report():
+                    sent = [(at, move['vyaw']) for at, move in moves if at >= started]
+                    times = [started] + [at for at, _ in sent] + [ticks[-1]]
+                    return (
+                        f'turned {math.remainder(yaw - start_yaw, math.tau):.2f} rad in '
+                        f'{ticks[-1] - started:.1f} s; {len(sent)} commands, '
+                        f'{sum(rate > 0.1 for _, rate in sent)} left, '
+                        f'{sum(rate < -0.1 for _, rate in sent)} right; longest wait for a '
+                        f'command {max(b - a for a, b in zip(times, times[1:])):.2f} s, for the '
+                        f'test loop {max(b - a for a, b in zip(ticks, ticks[1:] or ticks)):.2f} s')
+
                 while time.monotonic() - started < 9.0:
                     tick()
+                    ticks.append(time.monotonic())
                     assert not result.done(), (
-                        f'Navigation ended while the robot was turning: {result.result()}')
+                        f'Navigation ended while the robot was turning: {turn_report()}; '
+                        f'{result.result()}')
                     assert math.hypot(x, y) < 0.08, 'Expected an in-place turn'
                 assert abs(math.remainder(yaw - start_yaw, math.tau)) > 0.5
                 print('PASS: turning without translation stays active beyond 8 s', flush=True)
